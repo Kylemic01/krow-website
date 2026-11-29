@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/funnel/1-landing",             "destination": "/masterclass",  "permanent": false },
+    { "source": "/funnel/2-quiz",                "destination": "/quiz",         "permanent": false },
+    { "source": "/funnel/2-optin",               "destination": "/register",     "permanent": false },
+    { "source": "/funnel/3-survey",              "destination": "/personalize",  "permanent": false },
+    { "source": "/funnel/3b-vip",               "destination": "/vip",          "permanent": false },
+    { "source": "/funnel/4-book-call",           "destination": "/book-call",    "permanent": false },
+    { "source": "/funnel/4-thankyou-qualified",  "destination": "/confirmed",    "permanent": false },
+    { "source": "/funnel/4-thankyou-unqualified","destination": "/registered",   "permanent": false },
+    { "source": "/funnel/4b-survey",             "destination": "/survey",       "permanent": false },
+    { "source": "/funnel/5-sales",               "destination": "/apply",        "permanent": false }
+  ],
   "rewrites": [
     { "source": "/masterclass",  "destination": "/funnel/1-landing" },
     { "source": "/quiz",         "destination": "/funnel/2-quiz" },

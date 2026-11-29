@@ -6,11 +6,12 @@
 <title>Almost There — Krow Med Spa Growth</title>
 <link rel="stylesheet" href="/funnel/assets/style-dark.css">
 <script src="/funnel/assets/config.js"></script>
+<script src="/funnel/assets/pixel.js"></script>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Wednesday, Dec 2 &bull; 7 PM EST</div>
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
 
   <div class="glass">
     <div class="card-hdr">You're Almost Registered &mdash; 5 Quick Questions</div>
@@ -21,26 +22,13 @@
 
       <div class="prog-wrap">
         <div class="prog-track">
-          <div class="prog-fill" id="progressFill" style="width:17%;"></div>
+          <div class="prog-fill" id="progressFill" style="width:20%;"></div>
         </div>
-        <div class="prog-label" id="progressLabel">Question 1 of 6</div>
-      </div>
-
-      <!-- Q0: Owner gatekeeper -->
-      <div class="q-block active" id="q0">
-        <div class="q-label">Are you the owner or primary decision-maker at your med spa?</div>
-        <div class="q-hint">This helps us make sure we show you the most relevant content.</div>
-        <div class="option-list">
-          <button class="option-btn" onclick="selectOption(this,'q0','yes-owner')">Yes &mdash; I own or run the practice</button>
-          <button class="option-btn" onclick="selectOption(this,'q0','no-owner')">No &mdash; I work for or with the practice</button>
-        </div>
-        <div class="survey-actions">
-          <button class="btn-next enabled" id="next0" onclick="goNext(0)">Continue &rarr;</button>
-        </div>
+        <div class="prog-label" id="progressLabel">Question 1 of 5</div>
       </div>
 
       <!-- Q1: Annual Revenue -->
-      <div class="q-block" id="q1">
+      <div class="q-block active" id="q1">
         <div class="q-label">What is your med spa's current annual revenue?</div>
         <div class="q-hint">Your honest answer helps us show you the most relevant strategies.</div>
         <div class="option-list">
@@ -131,7 +119,7 @@
 <script>
   document.querySelectorAll('.js-topbar').forEach(function(el) { el.textContent = KROW.WEBINAR_TOPBAR; });
 
-  // totalQuestions = last q-id used for the finish-survey trigger (q0–q5 = 6 questions, last id = 5)
+  // totalQuestions = last q-id used for the finish-survey trigger (q1–q5 = 5 questions; the owner question moved to the quiz)
   const totalQuestions = 5;
   const answers = {};
 
@@ -169,11 +157,11 @@
   }
 
   function updateProgress(qNum) {
-    // qNum is the q-id (0–5); display as 1-of-6 through 6-of-6
-    const displayNum = qNum + 1;
-    const pct = Math.round((displayNum / 6) * 100);
+    // qNum is the q-id (1–5); display as 1-of-5 through 5-of-5
+    const displayNum = qNum;
+    const pct = Math.round((displayNum / 5) * 100);
     document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressLabel').textContent = 'Question ' + displayNum + ' of 6';
+    document.getElementById('progressLabel').textContent = 'Question ' + displayNum + ' of 5';
   }
 
   function finishSurvey() {
@@ -181,12 +169,11 @@
       localStorage.setItem('funnel_' + k, answers[k]);
     });
 
-    const isOwner          = answers['q0'] !== 'no-owner';
+    const isOwner          = localStorage.getItem('funnel_is_owner') === 'yes';  // asked in the quiz
     const qualifiedRevenue = ['1m-2m', '2m-5m'].includes(answers['q1']);
     const qualifiedYears   = answers['q3'] === '3yr-plus';
     const isQualified      = qualifiedRevenue && qualifiedYears;
 
-    localStorage.setItem('funnel_is_owner', isOwner ? 'yes' : 'no');
     localStorage.setItem('funnel_qualified', isQualified ? 'yes' : 'no');
 
     const surveyWebhookUrl = KROW.N8N_WEBHOOK_URL;
@@ -208,7 +195,9 @@
       }).catch(function() {});
     }
 
-    window.location.href = '/vip';
+    // $2M+ practices skip VIP and go straight to booking a call (Scale Accelerator)
+    const highRevenue = ['2m-5m', '5m-plus'].includes(answers['q1']);
+    window.location.href = highRevenue ? '/book-call' : '/vip';
   }
 </script>
 </body>

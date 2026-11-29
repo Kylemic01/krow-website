@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Your Strategy Call — Krow Med Spa Growth</title>
+<link rel="stylesheet" href="/funnel/assets/style-dark.css">
+<script src="/funnel/assets/config.js"></script>
+<!--
+  HIGH-REVENUE ROUTE: $2M+ practices land here instead of the survey / VIP / thank-you flow.
+  Routed from 2-optin.html (quiz revenue) and 3-survey.html (survey revenue).
+  Goal: book a call to sell the Scale Accelerator. They are still registered for the webinar.
+-->
+<script src="/funnel/assets/pixel.js"></script>
+<style>
+  .book-cal { background: #fff; border-radius: 0 0 20px 20px; min-height: 700px; }
+  .book-cal .calendly-inline-widget { min-width: 300px; height: 700px; }
+  .challenge-pill {
+    display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 20px;
+    background: rgba(0,200,240,0.12); border: 1px solid rgba(0,200,240,0.3);
+    color: #7fe3f8; font-size: 0.8125rem; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
+
+  <!-- HEADLINE -->
+  <div style="text-align:center;padding:16px 0 20px;">
+    <div class="check-badge">&#10003; You're registered for the masterclass</div>
+    <h1 id="bookHeadline" style="font-size:clamp(1.3rem,4.8vw,1.7rem);">At your size, a webinar is not enough.</h1>
+    <p class="sub-text" id="bookSub" style="margin-top:10px;">A practice doing $2M+ has different leaks to one doing $500K. We'd rather look at your numbers directly.</p>
+    <div class="challenge-pill" id="challengePill" style="display:none;"></div>
+  </div>
+
+  <!-- CALENDLY -->
+  <div class="glass">
+    <div class="card-hdr">Book your Med Spa Strategy Call</div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div style="flex:1;min-width:0;">
+        <div class="step-title">We look at your numbers</div>
+        <p class="step-desc" style="margin-bottom:0;">Revenue, rebooking, lapsed patients, lead response. Where you sit against practices your size.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div style="flex:1;min-width:0;">
+        <div class="step-title">We find the biggest leak</div>
+        <p class="step-desc" style="margin-bottom:0;">The one system that's costing you the most right now, in dollars.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div style="flex:1;min-width:0;">
+        <div class="step-title">You leave with a plan</div>
+        <p class="step-desc" style="margin-bottom:0;">If it makes sense to work together, we'll show you how. If not, you keep the plan.</p>
+      </div>
+    </div>
+    <div class="book-cal">
+      <div class="calendly-inline-widget" id="calendlyEmbed"></div>
+    </div>
+  </div>
+
+  <!-- TAILORED STRATEGIES -->
+  <div class="glass">
+    <div class="inner" style="padding-bottom:0;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div class="eyebrow" id="stratEyebrow">What we'd look at first</div>
+      <h2 id="stratHeading">Where the money is in your practice</h2>
+      <p class="sub-text" style="margin-bottom:0;" id="stratSub">Three systems we'd go through on the call, specific to what you told us.</p>
+    </div>
+    <div id="stratRows"></div>
+  </div>
+
+  <p class="sub-text" style="text-align:center;font-size:0.8125rem;margin:14px 0 6px;">
+    You're still registered for the masterclass on <span class="js-datetime-full"></span>. Your joining link is on its way to your inbox.
+  </p>
+
+  <div class="pg-footer">
+    <a href="/terms">Terms of Use</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="#">Manage Cookies</a>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.js-topbar').forEach(function(el) { el.textContent = KROW.WEBINAR_TOPBAR; });
+  document.querySelectorAll('.js-datetime-full').forEach(function(el) { el.textContent = KROW.WEBINAR_DATETIME_FULL; });
+
+  var revenue   = localStorage.getItem('funnel_q1');                 // from 2-quiz or 3-survey
+  var challenge = localStorage.getItem('funnel_goal')                // 2-quiz challenge
+               || localStorage.getItem('funnel_q2') || '';           // 3-survey challenge (direct optin path)
+  var name      = (localStorage.getItem('funnel_name') || '').split(' ')[0];
+  var email     = localStorage.getItem('funnel_email') || '';
+
+  var revenueLabel = { '2m-5m': '$2M–$5M', '5m-plus': '$5M+' }[revenue] || '$2M+';
+  var reactivation = { '2m-5m': '$65K–$88K', '5m-plus': '$110K–$140K' }[revenue] || '$65K+';
+
+  // Rows per challenge. Quiz ids and survey ids both map here.
+  var plans = {
+    acquisition: {
+      label: 'New patient acquisition',
+      heading: 'More patients without more ad spend',
+      rows: [
+        ['Reactivation first', 'sitting in your lapsed patient list, recoverable in 30 days', reactivation],
+        ['Speed to lead', 'lead response time. Most practices take hours', '<60s'],
+        ['Acquisition math', 'avg reduction in cost per new patient', '-32%']
+      ]
+    },
+    converting: {
+      label: 'Converting leads into bookings',
+      heading: 'The leads are there. The close is not.',
+      rows: [
+        ['Speed to lead', 'avg improvement in lead-to-booking conversion', '3x'],
+        ['Consultation &amp; upsell', 'avg increase in booking value per consult', '+$1,400'],
+        ['Follow-up', 'touches before a lead is written off', '7']
+      ]
+    },
+    retention: {
+      label: 'Patient retention',
+      heading: 'Patients who come back on their own',
+      rows: [
+        ['Rebooking', 'rebooked before they leave the room, top practices', '75%+'],
+        ['Reactivation', 'sitting in your lapsed patient list, recoverable in 30 days', reactivation],
+        ['Membership', 'new members added in 60 days with a three-tier structure', '+120']
+      ]
+    },
+    stability: {
+      label: 'Revenue stability',
+      heading: 'Know next month’s number before it starts',
+      rows: [
+        ['Membership', 'new members added in 60 days with a three-tier structure', '+120'],
+        ['Rebooking', 'rebooked before they leave the room, top practices', '75%+'],
+        ['Reactivation', 'one campaign to fill slow months', reactivation]
+      ]
+    },
+    scaling: {
+      label: 'Scaling without being the bottleneck',
+      heading: 'A practice that runs without you in every decision',
+      rows: [
+        ['Owner hours', 'typical cut once SOPs and a manager are in place', '-50%'],
+        ['KPI dashboard', 'numbers your team reviews every week, not you', '5'],
+        ['Daily huddle', 'replaces you answering every question', '10 min']
+      ]
+    }
+  };
+  var map = {
+    'not-enough-patients': 'acquisition', 'more-leads': 'acquisition',
+    'converting': 'converting',
+    'poor-retention': 'retention', 'retention': 'retention',
+    'unpredictable-revenue': 'stability', 'inconsistent-revenue': 'stability',
+    'bottleneck': 'scaling', 'scaling-without-staff': 'scaling'
+  };
+  var plan = plans[map[challenge]] || plans.stability;
+
+  document.getElementById('bookHeadline').textContent =
+    (name ? name + ', at ' : 'At ') + revenueLabel + ' a webinar is not enough.';
+  document.getElementById('bookSub').textContent =
+    'You told us ' + plan.label.toLowerCase() + ' is what’s costing you most. At ' + revenueLabel +
+    ' that’s a specific problem with a specific fix. Book a call and we’ll go through your med spa directly.';
+  var pill = document.getElementById('challengePill');
+  pill.textContent = revenueLabel + ' / year · ' + plan.label;
+  pill.style.display = 'inline-block';
+  document.getElementById('stratHeading').textContent = plan.heading;
+
+  document.getElementById('stratRows').innerHTML = plan.rows.map(function(r) {
+    return '<div class="system-result"><div class="system-left"><div class="system-label">' + r[0] +
+      '</div><div class="system-context">' + r[1] + '</div></div><div class="system-number">' + r[2] + '</div></div>';
+  }).join('');
+
+  // Calendly inline embed, prefilled with their details. a1 = first custom question on the event (if set up).
+  var calUrl = KROW.CALENDLY_URL + '?hide_gdpr_banner=1'
+    + '&name=' + encodeURIComponent(localStorage.getItem('funnel_name') || '')
+    + '&email=' + encodeURIComponent(email)
+    + '&a1=' + encodeURIComponent(revenueLabel + ' / year. Biggest challenge: ' + plan.label);
+  document.getElementById('calendlyEmbed').setAttribute('data-url', calUrl);
+  var s = document.createElement('script');
+  s.src = 'https://assets.calendly.com/assets/external/widget.js';
+  s.async = true;
+  document.body.appendChild(s);
+
+  // Fire a Meta Schedule event when the call is booked
+  window.addEventListener('message', function(e) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
+      localStorage.setItem('funnel_call_booked', 'yes');
+      if (window.fbq) fbq('track', 'Schedule');
+    }
+  });
+</script>
+</body>
+</html>

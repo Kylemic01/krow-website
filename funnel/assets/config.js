@@ -14,10 +14,10 @@ window.KROW = {
 
   // ── WEBINAR DATE / TIME ───────────────────────────────────────────────────
   // Format examples: 'Thursday, November 18' / 'Tue, Nov 18'
-  WEBINAR_DATE_LONG:   'Wednesday, December 2',  // e.g. 'Thursday, November 18'
-  WEBINAR_DATE_SHORT:  'Wed, Dec 2',             // e.g. 'Tue, Nov 18'
+  WEBINAR_DATE_LONG:   'Thursday, December 3',  // e.g. 'Thursday, November 18'
+  WEBINAR_DATE_SHORT:  'Thu, Dec 3',             // e.g. 'Tue, Nov 18'
   WEBINAR_TIME:        '7:00 PM EST',
-  WEBINAR_DAY:         'Wednesday',              // plain day name for sentences
+  WEBINAR_DAY:         'Thursday',              // plain day name for sentences
   WEBINAR_DURATION:    '90 minutes',
 
   // Full display used in CTAs: e.g. "Tue, Nov 18 · 7:00 PM EST"
@@ -30,7 +30,7 @@ window.KROW = {
     return this.WEBINAR_DATE_LONG + ' at ' + this.WEBINAR_TIME;
   },
 
-  // Top-bar banner text: e.g. "Free LIVE Masterclass • Wed, Dec 2 • 7:00 PM EST"
+  // Top-bar banner text: e.g. "Free LIVE Masterclass • Thu, Dec 3 • 7:00 PM EST"
   get WEBINAR_TOPBAR() {
     return 'Free LIVE Masterclass \u2022 ' + this.WEBINAR_DATE_SHORT + ' \u2022 ' + this.WEBINAR_TIME;
   },

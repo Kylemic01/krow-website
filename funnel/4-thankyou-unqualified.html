@@ -6,25 +6,12 @@
 <title>You're In — Krow Med Spa Growth</title>
 <link rel="stylesheet" href="/funnel/assets/style-dark.css">
 <script src="/funnel/assets/config.js"></script>
-<!-- Meta Pixel — suppressed for non-owners to keep pixel data clean -->
-<script>
-if (localStorage.getItem('funnel_is_owner') !== 'no') {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-  document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', KROW.META_PIXEL_ID);
-  fbq('track', 'PageView');
-  fbq('track', 'ViewContent');
-}
-</script>
-<!-- End Meta Pixel -->
+<script src="/funnel/assets/pixel.js"></script>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Wednesday, Dec 2 &bull; 7 PM EST</div>
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
 
   <!-- HEADLINE -->
   <div style="text-align:center;padding:16px 0 20px;">
@@ -78,7 +65,7 @@ if (localStorage.getItem('funnel_is_owner') !== 'no') {
 
     <div class="faq-item">
       <button class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
-        <div class="faq-trigger-info"><div class="faq-q">What will we actually cover on Wednesday?</div></div>
+        <div class="faq-trigger-info"><div class="faq-q">What will we actually cover on Thursday?</div></div>
         <span class="faq-chevron" aria-hidden="true">+</span>
       </button>
       <div class="faq-panel" id="faq-1" hidden>
@@ -93,7 +80,7 @@ if (localStorage.getItem('funnel_is_owner') !== 'no') {
         <span class="faq-chevron" aria-hidden="true">+</span>
       </button>
       <div class="faq-panel" id="faq-2" hidden>
-        <p class="faq-desc">Not marketing advice. Built from auditing 100+ real practices. Every benchmark comes from real data so you can see exactly where yours sits.</p>
+        <p class="faq-desc">Not marketing advice. Built from studying 100+ real practices. Every benchmark comes from real data so you can see exactly where yours sits.</p>
         <div class="faq-video-wrap"><div class="faq-placeholder"><div class="faq-play">&#9654;</div><span>Coming soon</span></div></div>
       </div>
     </div>
@@ -115,7 +102,7 @@ if (localStorage.getItem('funnel_is_owner') !== 'no') {
         <span class="faq-chevron" aria-hidden="true">+</span>
       </button>
       <div class="faq-panel" id="faq-4" hidden>
-        <p class="faq-desc">Some of the fastest results we have seen came from practices under $1M. The leak is proportionally bigger. The fix is faster.</p>
+        <p class="faq-desc">Some of the fastest results I have found came from practices under $1M. The leak is proportionally bigger. The fix is faster.</p>
         <div class="faq-video-wrap"><div class="faq-placeholder"><div class="faq-play">&#9654;</div><span>Coming soon</span></div></div>
       </div>
     </div>
@@ -177,12 +164,100 @@ if (localStorage.getItem('funnel_is_owner') !== 'no') {
 
   </div>
 
+  <!-- BENCHMARK RANGES — revenue growth ranges from studying 100+ independent med spas. Not client results. -->
+  <div class="glass">
+    <div class="inner" style="padding-bottom:0;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div class="eyebrow">Benchmark Ranges</div>
+      <h2>The best, the typical, and the slow</h2>
+      <p class="sub-text" style="margin-bottom:0;">Revenue growth from studying 100+ independent med spas. Not just the winners. Tap each one to see why practices landed there.</p>
+    </div>
+
+    <div class="faq-item res-tier res-win">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="res-1">
+        <div class="res-main">2&ndash;3.5x</div>
+        <div class="faq-trigger-info">
+          <div class="faq-q">Top Results</div>
+          <div class="res-sub">Revenue growth &middot; the outliers</div>
+        </div>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-panel" id="res-1" hidden>
+        <p class="faq-desc">Big lapsed database, owner fully bought in, fast implementation. Possible, not typical.</p>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Lapsed database</div><div class="system-context">years of patients never contacted</div></div>
+          <div class="system-number">Large</div>
+        </div>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Owner</div><div class="system-context">involved and driving the changes</div></div>
+          <div class="system-number">All in</div>
+        </div>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Implementation</div><div class="system-context">systems live in the first few weeks</div></div>
+          <div class="system-number">Fast</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item res-tier res-avg">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="res-2">
+        <div class="res-main">+35&ndash;45%</div>
+        <div class="faq-trigger-info">
+          <div class="faq-q">Typical Results</div>
+          <div class="res-sub">Revenue growth &middot; what most practices see</div>
+        </div>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-panel" id="res-2" hidden>
+        <p class="faq-desc">No new services, no big capital spend. Just fixing the systems already there.</p>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">New services</div><div class="system-context">same treatment menu</div></div>
+          <div class="system-number">None</div>
+        </div>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Capital spend</div><div class="system-context">no new equipment or build-out</div></div>
+          <div class="system-number">Minimal</div>
+        </div>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Focus</div><div class="system-context">fixing the systems already in place</div></div>
+          <div class="system-number">Existing</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item res-tier res-low">
+      <button class="faq-trigger" aria-expanded="false" aria-controls="res-3">
+        <div class="res-main">+5&ndash;17%</div>
+        <div class="faq-trigger-info">
+          <div class="faq-q">Slower Results</div>
+          <div class="res-sub">Revenue growth &middot; the slower wins</div>
+        </div>
+        <span class="faq-chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-panel" id="res-3" hidden>
+        <p class="faq-desc">Smaller database, bigger fires to put out first, or the owner wanted time back more than revenue.</p>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Lapsed database</div><div class="system-context">fewer past patients to bring back</div></div>
+          <div class="system-number">Smaller</div>
+        </div>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Starting point</div><div class="system-context">other problems to fix first</div></div>
+          <div class="system-number">Fires</div>
+        </div>
+        <div class="system-result">
+          <div class="system-left"><div class="system-label">Owner goal</div><div class="system-context">time back over revenue</div></div>
+          <div class="system-number">Time</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
   <!-- RESULTS -->
   <div class="glass">
     <div class="inner" style="padding-bottom:0;border-bottom:1px solid rgba(255,255,255,0.08);">
-      <div class="eyebrow">Average results</div>
+      <div class="eyebrow">What&rsquo;s possible</div>
       <h2>What these 5 systems deliver</h2>
-      <p class="sub-text" style="margin-bottom:0;">Averages from 100+ independent med spas in the $1M&ndash;$5M range.</p>
+      <p class="sub-text" style="margin-bottom:0;">What I&rsquo;ve found studying 100+ independent med spas in the $1M&ndash;$5M range.</p>
     </div>
 
     <div class="system-result">
@@ -228,7 +303,7 @@ if (localStorage.getItem('funnel_is_owner') !== 'no') {
     <div class="results-total">
       <div class="results-total-label">Combined annual impact</div>
       <div class="results-total-number">$2.5M+</div>
-      <div class="results-total-context">average gap between a practice running all 5 systems and one running none &mdash; same location, same team, same patients</div>
+      <div class="results-total-context">the gap at the top end between a practice running all 5 systems and one running none &mdash; same location, same team, same patients</div>
     </div>
 
   </div>

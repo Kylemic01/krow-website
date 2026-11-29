@@ -6,11 +6,12 @@
 <title>Reserve Your Spot — Krow Med Spa Growth</title>
 <link rel="stylesheet" href="/funnel/assets/style-dark.css">
 <script src="/funnel/assets/config.js"></script>
+<script src="/funnel/assets/pixel.js"></script>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Wednesday, Dec 2 &bull; 7 PM EST</div>
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
 
   <div class="glass">
     <div class="card-hdr">Step 2 of 2 &mdash; Claim Your Free Spot</div>
@@ -66,7 +67,7 @@
       </form>
 
       <div class="trust-row">
-        &#128274;&nbsp; Your information is never sold or shared. &nbsp;&bull;&nbsp; Built from 100+ independent med spa practice audits.
+        &#128274;&nbsp; Your information is never sold or shared. &nbsp;&bull;&nbsp; Built from studying 100+ independent med spas.
       </div>
 
     </div>
@@ -111,6 +112,7 @@
     localStorage.setItem('funnel_email',      email);
     localStorage.setItem('funnel_phone',      phone);
     localStorage.setItem('funnel_vip_intent', vipWanted ? 'yes' : 'no');
+    localStorage.setItem('funnel_registered_email', email);
 
     try {
       await fetch(N8N_WEBHOOK_URL, {
@@ -123,6 +125,8 @@
           phone,
           vip_intent: vipWanted,
           quiz_goal:  localStorage.getItem('funnel_goal') || '',
+          quiz_revenue: localStorage.getItem('funnel_q1') || '',
+          quiz_is_owner: localStorage.getItem('funnel_is_owner') || '',
           wj_first_name: name.split(' ')[0],
           wj_last_name:  name.split(' ').slice(1).join(' ') || '',
         })
@@ -131,7 +135,9 @@
       console.error('Registration webhook error:', err);
     }
 
-    window.location.href = vipWanted ? '/vip' : '/personalize';
+    // $2M+ practices skip survey/VIP and go straight to booking a call (Scale Accelerator)
+    const highRevenue = ['2m-5m', '5m-plus'].includes(localStorage.getItem('funnel_q1'));
+    window.location.href = highRevenue ? '/book-call' : (vipWanted ? '/vip' : '/personalize');
     return false;
   }
 </script>

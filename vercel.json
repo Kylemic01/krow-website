@@ -6,6 +6,7 @@
     { "source": "/register",     "destination": "/funnel/2-optin" },
     { "source": "/personalize",  "destination": "/funnel/3-survey" },
     { "source": "/vip",          "destination": "/funnel/3b-vip" },
+    { "source": "/book-call",    "destination": "/funnel/4-book-call" },
     { "source": "/confirmed",    "destination": "/funnel/4-thankyou-qualified" },
     { "source": "/registered",   "destination": "/funnel/4-thankyou-unqualified" },
     { "source": "/survey",       "destination": "/funnel/4b-survey" },

@@ -243,8 +243,8 @@ h3 {
   color: #fff;
   font-family: inherit;
   font-weight: 800;
-  font-size: 1.0625rem;
-  padding: 13px 24px;
+  font-size: 1.125rem;
+  padding: 18px 32px;
   border-radius: 100px;
   cursor: pointer;
   letter-spacing: -0.01em;
@@ -953,6 +953,27 @@ h3 {
   letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px;
 }
 .results-total-context { font-size: 0.8125rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+/* ── See Our Results tiers (thank-you pages) ── */
+.res-tier .faq-trigger { gap: 14px; }
+.res-main {
+  flex-shrink: 0; width: 104px;
+  font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em;
+  color: var(--res-c); white-space: nowrap; line-height: 1;
+}
+.res-sub { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.res-win { --res-c: #1ED97E; }
+.res-avg { --res-c: #00C8F0; }
+.res-low { --res-c: #F0A35E; }
+.res-tier .faq-panel { border-left: 3px solid var(--res-c); margin: 0 20px 16px; padding: 0 0 0 14px; }
+.res-tier .system-result { padding: 10px 0; }
+.res-tier .system-result:last-child { border-bottom: none; }
+.res-tier .system-number { font-size: 1.0625rem; color: var(--res-c); }
+@media (max-width: 480px) {
+  .res-main { width: 92px; font-size: 1.25rem; }
+  .res-tier .faq-panel { margin: 0 16px 14px; }
+  .res-tier .system-number { font-size: 0.9375rem; }
+}
 
 /* ── Lapse estimate card (qualified thank you) ── */
 .lapse-est-card {

@@ -6,17 +6,27 @@
 <title>Quick Question — Krow Med Spa Growth</title>
 <link rel="stylesheet" href="/funnel/assets/style-dark.css">
 <script src="/funnel/assets/config.js"></script>
+<script src="/funnel/assets/pixel.js"></script>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Wednesday, Dec 2 &bull; 7 PM EST</div>
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
 
   <div class="glass">
-    <div class="card-hdr" id="quiz-hdr">Step 1 of 2 &mdash; Personalize Your Session</div>
+    <div class="card-hdr" id="quiz-hdr">Step 1 of 3 &mdash; Personalize Your Session</div>
     <div class="inner">
 
-      <div id="q1-block">
+      <div id="q0-block">
+        <h2 style="margin-bottom:6px;">Are you the owner or main decision-maker at your med spa?</h2>
+        <p class="sub-text">This session is built for the people who make the calls in the practice.</p>
+        <div class="quiz-list">
+          <button class="qz-list-btn" onclick="chooseOwner('yes')">Yes &mdash; I own or run the practice</button>
+          <button class="qz-list-btn" onclick="chooseOwner('no')">No &mdash; I work for or with the practice</button>
+        </div>
+      </div>
+
+      <div id="q1-block" style="display:none;">
         <h2 style="margin-bottom:6px;">What's your biggest challenge right now?</h2>
         <p class="sub-text">We'll tailor the session to show you the most relevant strategies for where you are.</p>
 
@@ -68,11 +78,21 @@
 <script>
   document.querySelectorAll('.js-topbar').forEach(function(el) { el.textContent = KROW.WEBINAR_TOPBAR; });
 
+  function chooseOwner(answer) {
+    // fresh quiz: clear any answers left over from an earlier visit
+    localStorage.removeItem('funnel_goal');
+    localStorage.removeItem('funnel_q1');
+    localStorage.setItem('funnel_is_owner', answer);
+    document.getElementById('q0-block').style.display = 'none';
+    document.getElementById('q1-block').style.display = 'block';
+    document.getElementById('quiz-hdr').textContent = 'Step 2 of 3 - Personalize Your Session';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   function chooseGoal(goalId) {
     localStorage.setItem('funnel_goal', goalId);
     document.getElementById('q1-block').style.display = 'none';
     document.getElementById('q2-block').style.display = 'block';
-    document.getElementById('quiz-hdr').textContent = 'Step 2 of 2 - Personalize Your Session';
+    document.getElementById('quiz-hdr').textContent = 'Step 3 of 3 - Personalize Your Session';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function chooseRevenue(revenueId) {

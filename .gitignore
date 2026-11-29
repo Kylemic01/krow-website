@@ -1,5 +1,3 @@
 # iPhone video recordings — too large for GitHub
-*.mov
-*.MOV
 .DS_Store
 **/.DS_Store

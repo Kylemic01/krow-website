@@ -902,10 +902,17 @@ h3 {
 .faq-video-wrap {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%;
   background: rgba(0,0,0,0.3);
   border-radius: 8px;
   overflow: hidden;
+}
+.faq-video-wrap video {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  max-height: 420px;
+  object-fit: contain;
+  background: #000;
 }
 .faq-placeholder {
   position: absolute; inset: 0;

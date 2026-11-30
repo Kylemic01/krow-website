@@ -25,10 +25,38 @@ async function verify(sessionId) {
   return { ok: true };
 }
 
+// GET /api/vip-download?check=1 -> setup self-test. Reports only yes/no facts about the configuration, never any data.
+async function selfTest() {
+  const key = process.env.STRIPE_SECRET_KEY || '';
+  const linkId = process.env.VIP_PAYMENT_LINK_ID || '';
+  const out = {
+    keySet: !!key,
+    keyMode: key.startsWith('rk_live_') || key.startsWith('sk_live_') ? 'live' : key.startsWith('rk_test_') || key.startsWith('sk_test_') ? 'test' : key ? 'unknown' : 'none',
+    keyType: key.startsWith('rk_') ? 'restricted' : key.startsWith('sk_') ? 'full secret (use a restricted key instead)' : key ? 'unknown' : 'none',
+    paymentLinkSet: /^plink_/.test(linkId),
+  };
+  if (!key) return out;
+  const q = linkId ? '?limit=1&payment_link=' + encodeURIComponent(linkId) : '?limit=1';
+  const r = await fetch('https://api.stripe.com/v1/checkout/sessions' + q, { headers: { Authorization: 'Bearer ' + key } });
+  out.stripeStatus = r.status;
+  out.canReadCheckoutSessions = r.ok;
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    out.stripeErrorType = (e.error && e.error.type) || 'unknown';
+  }
+  out.allGood = out.canReadCheckoutSessions && out.keyMode === 'live' && out.paymentLinkSet;
+  return out;
+}
+
 module.exports = async (req, res) => {
-  const { session_id: sessionId, file } = req.query || {};
+  const { session_id: sessionId, file, check } = req.query || {};
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
+
+  if (check) {
+    try { return res.status(200).json(await selfTest()); }
+    catch (e) { return res.status(200).json({ error: 'Could not reach Stripe' }); }
+  }
 
   if (!sessionId || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) {
     return res.status(400).json({ ok: false, error: 'Missing or invalid purchase reference.' });

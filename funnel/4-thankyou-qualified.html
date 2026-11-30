@@ -19,6 +19,13 @@
     <h1 id="confirmHeadline" style="font-size:clamp(1.2rem,4.5vw,1.55rem);">Add to your calendar and your spot is fully locked in.</h1>
   </div>
 
+  <!-- VIP KIT DOWNLOADS: hidden unless a verified VIP purchase (see assets/vip-access.js) -->
+  <div class="glass" id="vipDownloads" style="display:none;">
+    <div class="card-hdr">Your VIP Implementation Kit</div>
+    <p id="vipDownloadMsg" style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,255,255,0.7);"></p>
+    <div id="vipDownloadList"></div>
+  </div>
+
   <!-- STEPS -->
   <div class="glass">
     <div class="card-hdr">Two things to do right now</div>
@@ -387,5 +394,6 @@
     });
   });
 </script>
+<script src="/funnel/assets/vip-access.js"></script>
 </body>
 </html>

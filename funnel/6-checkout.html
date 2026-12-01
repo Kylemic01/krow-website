@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Work With Krow — Masterclass Pricing</title>
+<script src="/funnel/assets/config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  Webinar checkout page. Live at heykrow.com/checkout (rewrite in Website/vercel.json).
+  Call-first close (docs/master-messaging.md): the Profit Strategy Call is the main action.
+  The Strategy Sprint is the only package bought directly. Analysis and Accelerator start on the call.
+  Stripe and Calendly links come from /funnel/assets/config.js.
+-->
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #F4EFE8; --cream-2: #EDE6DC; --forest: #1B4D35; --forest-2: #eaf3ed;
+  --terra: #C46840; --terra-dark: #A85530; --black: #0a0a0a; --white: #fff;
+  --ink-2: #4b5563; --ink-3: #8a8f98; --line: #e5e0d8;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--cream); font-family: 'Inter', sans-serif; color: var(--black); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+section { padding: 44px 0; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--forest); margin-bottom: 10px; display: block; }
+h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 900; line-height: 1.08; letter-spacing: -.03em; }
+h2 { font-size: clamp(22px, 3.6vw, 30px); font-weight: 900; line-height: 1.12; letter-spacing: -.025em; margin-bottom: 10px; }
+.lead { font-size: 17px; color: var(--ink-2); margin-top: 14px; max-width: 640px; }
+.sub { font-size: 15px; color: var(--ink-2); max-width: 640px; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 15px 24px; border-radius: 10px; font-weight: 800; font-size: 15px; text-decoration: none; text-align: center; border: none; cursor: pointer; font-family: inherit; line-height: 1.2; transition: transform .1s, background .15s, opacity .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn small { display: block; font-weight: 500; font-size: 12px; opacity: .85; margin-top: 3px; }
+.btn-terra { background: var(--terra); color: #fff; box-shadow: 0 6px 20px rgba(196,104,64,.28); }
+.btn-terra:hover { background: var(--terra-dark); }
+.btn-forest { background: var(--forest); color: #fff; }
+.btn-outline { background: transparent; color: var(--forest); border: 1.5px solid var(--forest); }
+.btn-block { display: block; width: 100%; }
+.text-link { color: var(--forest); font-weight: 600; font-size: 14px; }
+
+/* Top banner */
+.banner { background: var(--forest); color: #fff; text-align: center; font-size: 13px; font-weight: 600; padding: 10px 16px; }
+.banner b { color: #FFC78A; }
+
+/* Hero */
+.hero { padding-top: 36px; }
+.logo { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--forest); margin-bottom: 26px; }
+.hero-ctas { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; max-width: 420px; }
+.hero-note { font-size: 13px; color: var(--ink-3); }
+
+/* Cards */
+.card { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 24px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--forest); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.step h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.step p { font-size: 14px; color: var(--ink-2); }
+.callout { margin-top: 16px; background: var(--forest-2); border: 1px solid #c8e6d2; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: var(--forest); font-weight: 600; }
+
+/* Packages */
+.pkgs { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
+.pkg { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: 240px 1fr; overflow: hidden; }
+.pkg.featured { border: 2px solid var(--forest); }
+.pkg-left { background: var(--cream); padding: 22px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.pkg.featured .pkg-left { background: var(--forest-2); border-right-color: var(--forest); }
+.pkg-tag { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--forest); }
+.pkg-name { font-size: 18px; font-weight: 900; line-height: 1.2; }
+.pkg-for { font-size: 13px; color: var(--ink-2); }
+.price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.price { font-size: 30px; font-weight: 900; letter-spacing: -.03em; }
+.price-reg { font-size: 14px; color: var(--ink-3); text-decoration: line-through; }
+.price-note { font-size: 12px; color: var(--terra); font-weight: 700; }
+.badge { display: inline-block; width: fit-content; background: var(--forest); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; }
+.pkg-right { padding: 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+.inc-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+ul.ticks { list-style: none; font-size: 14px; color: var(--ink-2); }
+ul.ticks li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+ul.ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--forest); font-weight: 800; }
+.guar { display: flex; gap: 8px; align-items: flex-start; background: #f4faf6; border: 1px solid #c8e6d2; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--forest); font-weight: 700; }
+.pkg-ctas { display: flex; flex-direction: column; gap: 8px; }
+.pkg-ctas .alt { font-size: 13px; text-align: center; color: var(--ink-2); }
+
+/* Bonuses */
+.bonus { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.bonus:last-child { border-bottom: none; }
+.bonus h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+.bonus p { font-size: 14px; color: var(--ink-2); }
+.bonus .removes { font-size: 12px; color: var(--terra); font-weight: 700; margin-top: 6px; }
+.bonus .val { font-size: 15px; font-weight: 900; color: var(--forest); white-space: nowrap; }
+
+/* Value stack */
+.stack-table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+.stack-table td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.stack-table td:last-child { text-align: right; font-weight: 700; }
+.stack-table tr.total td { border-bottom: none; font-size: 17px; font-weight: 900; padding-top: 14px; }
+.stack-table tr.today td { color: var(--terra); font-size: 20px; font-weight: 900; }
+
+/* Guarantees */
+.guar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+.guar-card h3 { font-size: 14px; font-weight: 800; color: var(--forest); margin-bottom: 6px; }
+.guar-card p { font-size: 14px; color: var(--ink-2); }
+
+/* Fit */
+.fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.fit-grid h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+ul.cross { list-style: none; font-size: 14px; color: var(--ink-2); }
+ul.cross li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+ul.cross li::before { content: '✕'; position: absolute; left: 0; color: var(--ink-3); font-weight: 800; }
+
+/* FAQ */
+details { background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 10px; }
+summary { font-weight: 800; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--forest); font-weight: 900; }
+details[open] summary::after { content: '–'; }
+details p { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+
+/* Booking */
+.book { background: var(--cream-2); }
+.trust { display: flex; flex-wrap: wrap; gap: 16px; margin: 14px 0 18px; font-size: 13px; color: var(--ink-2); }
+.trust span::before { content: '●'; color: var(--forest); margin-right: 6px; font-size: 9px; vertical-align: middle; }
+.cal-wrap { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; }
+.calendly-inline-widget { min-width: 300px; height: 720px; }
+
+footer { padding: 30px 0 110px; font-size: 12px; color: var(--ink-3); text-align: center; }
+footer a { color: var(--ink-3); }
+
+/* Sticky mobile CTA */
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(244,239,232,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); display: none; z-index: 50; }
+
+@media (max-width: 720px) {
+  section { padding: 36px 0; }
+  .steps, .guar-grid, .fit-grid { grid-template-columns: 1fr; }
+  .pkg { grid-template-columns: 1fr; }
+  .pkg-left { border-right: none; border-bottom: 1px solid var(--line); }
+  .pkg.featured .pkg-left { border-bottom-color: var(--forest); }
+  .sticky { display: block; }
+  .calendly-inline-widget { height: 680px; }
+  .hero-ctas { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner">Masterclass pricing: <b>30% off all three packages</b> + $5,000 in bonuses. Ends when the live masterclass ends.</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="logo">Krow Med Spa Growth</div>
+    <span class="eyebrow">For med spa owners doing $1M+</span>
+    <h1>Find out exactly where your practice is leaking revenue, and what to fix first.</h1>
+    <p class="lead">It's not a lead problem. It's what happens between the lead and the chair. Book a free 30-minute Profit Strategy Call and we'll look at your numbers together.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-terra">Book my free Profit Strategy Call<small>Booking tonight locks in 30% off every package.</small></a>
+      <span class="hero-note">Already know you want the Strategy Sprint? <a href="#packages" class="text-link">Get it directly →</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT HAPPENS ON THE CALL -->
+<section style="padding-top:12px;">
+  <div class="wrap">
+    <span class="eyebrow">The Profit Strategy Call</span>
+    <h2>30 minutes. Your numbers. A clear answer.</h2>
+    <div class="steps">
+      <div class="card step"><div class="step-num">1</div><h3>We look at your practice</h3><p>Revenue, rebooking, membership, lead response and your lapsed patient list. The five systems from the masterclass.</p></div>
+      <div class="card step"><div class="step-num">2</div><h3>We name your biggest leaks</h3><p>The three places you're losing the most money, in order, with the math behind each one.</p></div>
+      <div class="card step"><div class="step-num">3</div><h3>We work out the right fit</h3><p>Which package makes sense for your practice, or whether one does at all. No pressure either way.</p></div>
+    </div>
+    <div class="callout">Worst case: you leave with your three biggest leaks named and the order to fix them in. That's yours to keep, whether you work with us or not.</div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="wrap">
+    <span class="eyebrow">Three ways to work together</span>
+    <h2>From a 10&#8209;day diagnostic to a 6&#8209;month build. The entry option is under $2,000.</h2>
+    <p class="sub">Not sure which fits? That's what the call is for. Book it and we'll work it out with your numbers.</p>
+
+    <div class="pkgs">
+
+      <!-- Scale Accelerator -->
+      <div class="pkg">
+        <div class="pkg-left">
+          <span class="pkg-tag">Full engagement · 6 months</span>
+          <div class="pkg-name">Scale Accelerator</div>
+          <div class="pkg-for">Every revenue system built, run and measured with you.</div>
+          <div class="price-row"><span class="price">$17,997</span><span class="price-reg">$25,700</span></div>
+          <span class="price-note">30% off tonight</span>
+        </div>
+        <div class="pkg-right">
+          <div>
+            <div class="inc-label">What's included</div>
+            <ul class="ticks">
+              <li>Everything in the Strategy Sprint and the Performance Analysis</li>
+              <li>All 5 revenue systems built, integrated and tested in your practice</li>
+              <li>6-month 1:1 engagement, with direct access to Kyle (not a team member)</li>
+              <li>Bi-weekly calls plus monthly High-Performance Business Reviews</li>
+              <li>Monthly revenue dashboard in dollars, not vanity metrics</li>
+              <li>$100,000 target set on day 1, agreed and documented</li>
+            </ul>
+          </div>
+          <div class="guar"><span>✓</span><span>$100,000 in documented added revenue in 6 months, or we keep working at no charge until we hit it.</span></div>
+          <div class="pkg-ctas">
+            <a href="#book" class="btn btn-outline btn-block">Book a call to start the Accelerator →</a>
+            <span class="alt">Starts on your Profit Strategy Call, so we can set your $100K target together.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Analysis -->
+      <div class="pkg featured">
+        <div class="pkg-left">
+          <span class="pkg-tag">Most $1M+ practices start here · 90 days</span>
+          <div class="pkg-name">Med Spa Performance Analysis</div>
+          <div class="pkg-for">The diagnostic, then 90 days of working with Kyle until the numbers move.</div>
+          <div class="price-row"><span class="price">$5,950</span><span class="price-reg">$8,500</span></div>
+          <span class="price-note">30% off tonight</span>
+          <span class="badge">Most popular</span>
+        </div>
+        <div class="pkg-right">
+          <div>
+            <div class="inc-label">What's included</div>
+            <ul class="ticks">
+              <li>Everything in the Strategy Sprint</li>
+              <li>90-day 1:1 advisory engagement with Kyle</li>
+              <li>Implementation coaching: what to fix and in what order, you implement, we review results on the next call</li>
+              <li>Bi-weekly advisory calls plus monthly reviews in dollars, not activity</li>
+              <li>Full team handoff document, so your team runs the systems without you</li>
+            </ul>
+          </div>
+          <div class="guar"><span>✓</span><span>$30,000 in documented improvement in 90 days, or a full refund.</span></div>
+          <div class="pkg-ctas">
+            <a href="#book" class="btn btn-forest btn-block">Book a call to start the Analysis →</a>
+            <span class="alt">Starts on your Profit Strategy Call, so we can check it's the right fit first.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy Sprint -->
+      <div class="pkg">
+        <div class="pkg-left">
+          <span class="pkg-tag">Start here · 10 days</span>
+          <div class="pkg-name">Strategy Sprint</div>
+          <div class="pkg-for">Find every leak, with a dollar figure on each, and the order to fix them.</div>
+          <div class="price-row"><span class="price">$1,960</span><span class="price-reg">$2,800</span></div>
+          <span class="price-note">30% off tonight</span>
+        </div>
+        <div class="pkg-right">
+          <div>
+            <div class="inc-label">What's included</div>
+            <ul class="ticks">
+              <li>Full Business Performance Diagnostic across all 5 revenue systems</li>
+              <li>Written Revenue Leak Report with a dollar amount on every gap</li>
+              <li>Priority Roadmap: what to fix first, with the math behind each decision</li>
+              <li>45-minute implementation call</li>
+              <li>Delivered in 10 days</li>
+              <li>Your Sprint fee credits toward the Performance Analysis if you move up</li>
+            </ul>
+          </div>
+          <div class="guar"><span>✓</span><span>We find at least $20,000 in recoverable revenue, or a full refund.</span></div>
+          <div class="pkg-ctas">
+            <a href="#" class="btn btn-terra btn-block js-sprint" target="_blank" rel="noopener" onclick="trackCheckout('strategy-sprint', 1960)">Get the Strategy Sprint for $1,960 →</a>
+            <span class="alt">Secure checkout. Or <a href="#book" class="text-link">book a call first</a>.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Start any package from tonight</span>
+    <h2>$5,000 in bonuses, built for your practice.</h2>
+    <p class="sub">Included with any package started from tonight: the Sprint bought here, or any package started from a Profit Strategy Call booked tonight. Same deadline as the 30% off.</p>
+    <div class="card" style="margin-top:20px;padding-top:6px;padding-bottom:6px;">
+      <div class="bonus">
+        <div>
+          <h3>1. Done-For-You Reactivation System</h3>
+          <p>The full version of Module 1. Texts, emails and follow-up scripts for every lapsed-patient group (30 to 180+ days) and every treatment, written with your practice, providers and menu. Reply scripts and texting compliance included.</p>
+          <div class="removes">For when you don't have the time or team to write it.</div>
+        </div>
+        <div class="val">$2,500</div>
+      </div>
+      <div class="bonus">
+        <div>
+          <h3>2. 90-Day Revenue Recovery Roadmap + Team Script Pack</h3>
+          <p>A week-by-week plan built from your diagnostic: three actions and one number to check each week. Plus the scripts your team needs: consultation script, lead response playbook and membership objection guide. We'll also work with you to build them into an interactive script for your team.</p>
+          <div class="removes">For when things usually stall in week three.</div>
+        </div>
+        <div class="val">$1,500</div>
+      </div>
+      <div class="bonus">
+        <div>
+          <h3>3. Private 60-Minute Team Launch Session</h3>
+          <p>Kyle, you and your team (front desk and providers) on one call, launching the first system live.</p>
+          <div class="removes">For when you're worried your team won't follow through.</div>
+        </div>
+        <div class="val">$1,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section style="padding-top:8px;">
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">What the Strategy Sprint comes to tonight</span>
+      <table class="stack-table">
+        <tr><td>Strategy Sprint</td><td>$2,800</td></tr>
+        <tr><td>Done-For-You Reactivation System</td><td>$2,500</td></tr>
+        <tr><td>90-Day Roadmap + Team Script Pack</td><td>$1,500</td></tr>
+        <tr><td>Team Launch Session</td><td>$1,000</td></tr>
+        <tr class="total"><td>Total value</td><td>$7,800</td></tr>
+        <tr class="today"><td>Tonight</td><td>$1,960</td></tr>
+      </table>
+      <p class="sub" style="margin-top:12px;">And the guarantee is $20,000 found, more than 10 times what you pay, or your money back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEES -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The risk is on us</span>
+    <h2>Every package has a number on it.</h2>
+    <div class="guar-grid">
+      <div class="card guar-card"><h3>Strategy Sprint</h3><p>If we don't find at least $20,000 in recoverable revenue, you get a full refund.</p></div>
+      <div class="card guar-card"><h3>Performance Analysis</h3><p>$30,000 in documented improvement in 90 days, or a full refund.</p></div>
+      <div class="card guar-card"><h3>Scale Accelerator</h3><p>$100,000 in documented added revenue in 6 months, or we keep working at no charge until we hit it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section style="padding-top:8px;">
+  <div class="wrap">
+    <h2>Who this is for</h2>
+    <div class="fit-grid">
+      <div class="card">
+        <h3>A good fit if you:</h3>
+        <ul class="ticks">
+          <li>Own an independent med spa doing $1M to $5M a year</li>
+          <li>Have been open 3+ years and have a patient list you've never fully worked</li>
+          <li>Have tried more marketing and the number didn't move</li>
+          <li>Make the final call on how the practice runs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not a fit if you:</h3>
+        <ul class="cross">
+          <li>Are looking for an ad agency to buy more leads</li>
+          <li>Want a template to read and file away</li>
+          <li>Aren't willing to change how your team handles patients</li>
+          <li>Are just opening or haven't built a patient base yet</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2>What owners usually ask</h2>
+    <details><summary>How much of my time does this take?</summary><p>One intake form and a 45-minute kickoff call to start. After that it's calls with Kyle, not extra work on top of your week. The systems take work off your team, they don't add to it. Bring this to the call and we'll show you exactly what it looks like for your practice.</p></details>
+    <details><summary>Does it work with my EMR or booking software?</summary><p>Yes. Everything runs off data you already have: last visit date, last treatment and contact details. Every EMR we've seen in a med spa has that. We'll check your setup on the call.</p></details>
+    <details><summary>My market is different, or I'm in a small town.</summary><p>Usually that works in your favour. In a smaller market every lapsed patient and every lead matters more, because there are fewer of them. The systems are the same and the numbers scale to your size. And that's what the guarantee covers: if we don't find the money, you get your money back.</p></details>
+    <details><summary>What's the difference between the Sprint and the Performance Analysis?</summary><p>The Sprint finds the leaks and gives you the roadmap, and you implement. The Performance Analysis does that, then Kyle works with you for 90 days to make sure the fixes happen. Most $1M+ practices end up in the Analysis. If you start with the Sprint, the fee credits toward the Analysis later.</p></details>
+    <details><summary>Why start with a call instead of just buying?</summary><p>Because the right package depends on your numbers, and the Analysis and Accelerator guarantees are set against your own baseline. The call takes 30 minutes, it's free, and booking it tonight locks in the 30% off and the bonuses.</p></details>
+    <details><summary>I need to think about it.</summary><p>That's fair. The call is free, and booking it tonight locks in the 30% whether or not you go ahead. Book it, sleep on it, and if it's not for you, you still leave with your biggest leaks named. The only thing that goes away tonight is the 30%.</p></details>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book">
+  <div class="wrap">
+    <span class="eyebrow">Book tonight, keep the 30% off</span>
+    <h2>Book your free Profit Strategy Call.</h2>
+    <p class="sub">30 minutes. We look at your numbers, name your biggest leaks and work out whether there's a fit. Booking tonight locks in 30% off every package and the $5,000 in bonuses.</p>
+    <div class="trust"><span>Specific to your practice</span><span>Video or phone</span><span>No obligation</span></div>
+    <div class="cal-wrap">
+      <div class="calendly-inline-widget js-calendly-widget" data-url="https://calendly.com/kylemicallef01/strategy-session?hide_gdpr_banner=1"></div>
+    </div>
+    <p class="sub" style="margin-top:16px;font-size:13px;">Calendar not loading? <a href="https://calendly.com/kylemicallef01/strategy-session" class="text-link js-calendly-link" target="_blank" rel="noopener">Open the booking page →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Krow Med Spa Growth · heykrow.com · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div>
+</footer>
+
+<div class="sticky"><a href="#book" class="btn btn-terra btn-block">Book my free call · keep 30% off</a></div>
+
+<script>
+  // Links from the single-source config
+  (function () {
+    if (!window.KROW) return;
+    document.querySelectorAll('.js-sprint').forEach(function (el) { el.href = KROW.STRIPE_SPRINT_URL; });
+    document.querySelectorAll('.js-calendly-link').forEach(function (el) { el.href = KROW.CALENDLY_URL; });
+    document.querySelectorAll('.js-calendly-widget').forEach(function (el) { el.setAttribute('data-url', KROW.CALENDLY_URL + '?hide_gdpr_banner=1'); });
+  })();
+
+  // Hide the sticky bar once the booking calendar is on screen
+  (function () {
+    var bar = document.querySelector('.sticky'), book = document.getElementById('book');
+    if (!bar || !book || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) { bar.style.transform = e[0].isIntersecting ? 'translateY(120%)' : ''; }, { threshold: 0.05 }).observe(book);
+    bar.style.transition = 'transform .2s';
+  })();
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  if (window.KROW && KROW.META_PIXEL_ID) {
+    fbq('init', KROW.META_PIXEL_ID);
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', { content_name: 'Webinar Checkout Page', content_category: 'Checkout', currency: 'USD' });
+  }
+  function trackCheckout(name, price) {
+    if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: name, value: price, currency: 'USD' });
+  }
+  // Calendly booking completed -> Schedule event
+  window.addEventListener('message', function (e) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled' && window.fbq) {
+      fbq('track', 'Schedule', { content_name: 'Profit Strategy Call' });
+    }
+  });
+</script>
+</body>
+</html>

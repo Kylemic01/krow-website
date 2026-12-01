@@ -1,27 +1,106 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/funnel/1-landing",             "destination": "/masterclass",  "permanent": false },
-    { "source": "/funnel/2-quiz",                "destination": "/quiz",         "permanent": false },
-    { "source": "/funnel/2-optin",               "destination": "/register",     "permanent": false },
-    { "source": "/funnel/3-survey",              "destination": "/personalize",  "permanent": false },
-    { "source": "/funnel/3b-vip",               "destination": "/vip",          "permanent": false },
-    { "source": "/funnel/4-book-call",           "destination": "/book-call",    "permanent": false },
-    { "source": "/funnel/4-thankyou-qualified",  "destination": "/confirmed",    "permanent": false },
-    { "source": "/funnel/4-thankyou-unqualified","destination": "/registered",   "permanent": false },
-    { "source": "/funnel/4b-survey",             "destination": "/survey",       "permanent": false },
-    { "source": "/funnel/5-sales",               "destination": "/apply",        "permanent": false }
+    {
+      "source": "/funnel/1-landing",
+      "destination": "/masterclass",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/2-quiz",
+      "destination": "/quiz",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/2-optin",
+      "destination": "/register",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/3-survey",
+      "destination": "/personalize",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/3b-vip",
+      "destination": "/vip",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/4-book-call",
+      "destination": "/book-call",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/4-thankyou-qualified",
+      "destination": "/confirmed",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/4-thankyou-unqualified",
+      "destination": "/registered",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/4b-survey",
+      "destination": "/survey",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/5-sales",
+      "destination": "/apply",
+      "permanent": false
+    },
+    {
+      "source": "/funnel/6-checkout",
+      "destination": "/checkout",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/masterclass",  "destination": "/funnel/1-landing" },
-    { "source": "/quiz",         "destination": "/funnel/2-quiz" },
-    { "source": "/register",     "destination": "/funnel/2-optin" },
-    { "source": "/personalize",  "destination": "/funnel/3-survey" },
-    { "source": "/vip",          "destination": "/funnel/3b-vip" },
-    { "source": "/book-call",    "destination": "/funnel/4-book-call" },
-    { "source": "/confirmed",    "destination": "/funnel/4-thankyou-qualified" },
-    { "source": "/registered",   "destination": "/funnel/4-thankyou-unqualified" },
-    { "source": "/survey",       "destination": "/funnel/4b-survey" },
-    { "source": "/apply",        "destination": "/funnel/5-sales" }
+    {
+      "source": "/masterclass",
+      "destination": "/funnel/1-landing"
+    },
+    {
+      "source": "/quiz",
+      "destination": "/funnel/2-quiz"
+    },
+    {
+      "source": "/register",
+      "destination": "/funnel/2-optin"
+    },
+    {
+      "source": "/personalize",
+      "destination": "/funnel/3-survey"
+    },
+    {
+      "source": "/vip",
+      "destination": "/funnel/3b-vip"
+    },
+    {
+      "source": "/book-call",
+      "destination": "/funnel/4-book-call"
+    },
+    {
+      "source": "/confirmed",
+      "destination": "/funnel/4-thankyou-qualified"
+    },
+    {
+      "source": "/registered",
+      "destination": "/funnel/4-thankyou-unqualified"
+    },
+    {
+      "source": "/survey",
+      "destination": "/funnel/4b-survey"
+    },
+    {
+      "source": "/apply",
+      "destination": "/funnel/5-sales"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/funnel/6-checkout"
+    }
   ]
 }

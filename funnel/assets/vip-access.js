@@ -27,6 +27,7 @@
         return;
       }
       msg.textContent = 'Your kit is ready. Start with the Scorecard and bring it to the masterclass.';
+      flagVipPurchase(session);
       list.innerHTML = '';
       data.files.forEach(function (f) {
         var a = document.createElement('a');
@@ -49,4 +50,26 @@
     .catch(function () {
       msg.textContent = 'We could not reach the download server. Please refresh the page.';
     });
+
+  // Tells n8n (and so the signup sheet) that this registrant is a verified VIP buyer, once per browser.
+  // Kyle uses it to know who to run the Speed-to-Lead Secret Shopper Test for.
+  function flagVipPurchase(sessionId) {
+    try {
+      if (localStorage.getItem('krow_vip_flagged') === sessionId) return;
+      var url = typeof KROW !== 'undefined' && KROW.N8N_WEBHOOK_URL;
+      if (!url || url === '#') return;
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'vip-purchase',
+          vip_purchased: true,
+          name: localStorage.getItem('funnel_name') || '',
+          email: localStorage.getItem('funnel_email') || '',
+          phone: localStorage.getItem('funnel_phone') || '',
+          stripe_session: sessionId,
+        }),
+      }).then(function (r) { if (r.ok) localStorage.setItem('krow_vip_flagged', sessionId); }).catch(function () {});
+    } catch (e) {}
+  }
 })();

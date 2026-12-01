@@ -1097,3 +1097,29 @@ h3 {
   .faq-trigger { padding: 14px 16px; }
   .faq-panel   { padding: 0 16px 16px; }
 }
+
+/* Add to Calendar attention ring: an orange light that travels around the button, plus a soft pulse.
+   Only on the calendar button (.js-addtocal), not the VIP download buttons that share .btn-cal. */
+@property --cal-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.btn-cal.js-addtocal {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#35574a, #2c4a3e) padding-box,
+    conic-gradient(from var(--cal-angle), rgba(255,140,50,0.15) 0deg, #FF8A3D 60deg, #FFC78A 90deg, #FF8A3D 120deg, rgba(255,140,50,0.15) 180deg, rgba(255,140,50,0.15) 360deg) border-box;
+  animation: cal-spin 2.6s linear infinite, cal-pulse 2.6s ease-in-out infinite;
+}
+.btn-cal.js-addtocal:hover {
+  background:
+    linear-gradient(#3f6656, #345547) padding-box,
+    conic-gradient(from var(--cal-angle), #FF8A3D, #FFC78A, #FF8A3D) border-box;
+}
+@keyframes cal-spin { to { --cal-angle: 360deg; } }
+@keyframes cal-pulse {
+  0%, 100% { box-shadow: 0 0 10px 1px rgba(255,138,61,0.35), 0 4px 20px rgba(0,0,0,0.15); }
+  50%      { box-shadow: 0 0 26px 6px rgba(255,138,61,0.6),  0 4px 20px rgba(0,0,0,0.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-cal.js-addtocal { animation: none; box-shadow: 0 0 18px 3px rgba(255,138,61,0.5); }
+}

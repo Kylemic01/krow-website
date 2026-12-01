@@ -403,7 +403,7 @@
         <ul class="includes-list">
           <li>Business Performance Diagnostic  - every leak quantified in dollars</li>
           <li>Priority Roadmap  - what to fix first, with the math behind each decision</li>
-          <li>Top 2 revenue systems built and integrated into your practice</li>
+          <li>Implementation coaching  - I present what to fix and in what order, you implement, we review results on the next call</li>
           <li>90-Day Advisory  - bi-weekly calls + direct access between calls</li>
           <li>Monthly reviews tracked in dollars, not activity</li>
           <li>Full team handoff  - systems documented so your team runs them without you</li>
@@ -641,7 +641,7 @@
         <a href="https://buy.stripe.com/test_bJecN4gGs4uE01n5NudnW04" class="btn-offer-secondary js-btn-sprint-2" onclick="fireViewContent('strategy-sprint', 1960)" target="_blank">
           Get the Strategy Sprint $1,960
         </a>
-        <a href="https://calendly.com/kylemicallef01/audit-analysis-call" style="display: block; text-align: center; font-size: 0.875rem; color: var(--text-muted); padding: 8px; text-decoration: underline;" target="_blank">
+        <a href="https://calendly.com/kylemicallef01/strategy-session" class="js-calendly" style="display: block; text-align: center; font-size: 0.875rem; color: var(--text-muted); padding: 8px; text-decoration: underline;" target="_blank">
           Book a free strategy call instead
         </a>
       </div>
@@ -674,7 +674,7 @@
   'https://connect.facebook.net/en_US/fbevents.js');
 
   // ── Pull from config ─────────────────────────────────────────────────────
-  document.querySelector('.js-brand-short').textContent = KROW.BRAND_SHORT;
+  document.querySelectorAll('.js-brand-short').forEach(function(el) { el.textContent = KROW.BRAND_SHORT; });
   document.getElementById('btn-analysis').href = KROW.STRIPE_ANALYSIS_URL;
   document.getElementById('btn-sprint').href = KROW.STRIPE_SPRINT_URL;
   document.querySelector('.js-btn-analysis-2').href = KROW.STRIPE_ANALYSIS_URL;

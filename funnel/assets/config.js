@@ -37,8 +37,19 @@ window.KROW = {
 
   // ── LINKS (fill in before launch) ─────────────────────────────────────────
   CALENDLY_URL:     'https://calendly.com/kylemicallef01/strategy-session',
-  ADD_TO_CAL_URL:   '#',  // TODO: AddEvent or Google Calendar link (set after date is confirmed)
-  ZOOM_JOIN_URL:    '#',  // TODO: Zoom webinar join link
+  // Webinar start in UTC (Thu Dec 3, 7:00 PM EST = Dec 4 00:00 UTC). Change this with the date above.
+  WEBINAR_START_UTC: '20261204T000000Z',
+  WEBINAR_END_UTC:   '20261204T013000Z',  // start + 90 minutes
+
+  // Google Calendar "add event" link, built from the date above. No need to edit.
+  get ADD_TO_CAL_URL() {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('Krow Live Masterclass: Med Spa Profit Systems') +
+      '&dates=' + this.WEBINAR_START_UTC + '/' + this.WEBINAR_END_UTC +
+      '&details=' + encodeURIComponent('Your join link is in your confirmation email and text reminders. Bring your VIP Kit Scorecard if you have it.') +
+      '&location=' + encodeURIComponent('Online (join link emailed to you)');
+  },
+  ZOOM_JOIN_URL:    '#',  // Not used by any page. The join link goes out by email and SMS.
 
   // ── PAYMENTS ──────────────────────────────────────────────────────────────
   STRIPE_SPRINT_URL:           'https://buy.stripe.com/7sY00igNt4O25iq5QC53O05',  // Strategy Sprint — $1,960 webinar price
@@ -59,6 +70,4 @@ window.KROW = {
   // ── META PIXEL ────────────────────────────────────────────────────────────
   META_PIXEL_ID: '29018751841125672',
 
-  // ── COMMUNITY ─────────────────────────────────────────────────────────────
-  COMMUNITY_URL: '#',  // TODO: Skool / Circle / Discord invite link
 };

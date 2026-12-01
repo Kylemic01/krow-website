@@ -11,8 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <!--
   Webinar checkout page. Live at heykrow.com/checkout (rewrite in Website/vercel.json).
-  Call-first close (docs/master-messaging.md): the Profit Strategy Call is the main action.
-  The Strategy Sprint is the only package bought directly. Analysis and Accelerator start on the call.
+  Three screens: choice (buy a package / book a call), packages (all three buyable directly), booking (Calendly).
   Stripe and Calendly links come from /funnel/assets/config.js.
 -->
 <style>
@@ -129,16 +128,29 @@ details p { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
 footer { padding: 30px 0 110px; font-size: 12px; color: var(--ink-3); text-align: center; }
 footer a { color: var(--ink-3); }
 
+/* Screens */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp .25s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.back { display: inline-block; font-size: 13px; font-weight: 600; color: var(--ink-3); text-decoration: none; margin-bottom: 18px; }
+.back:hover { color: var(--forest); }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.choice { display: flex; flex-direction: column; gap: 10px; padding: 28px 24px; }
+.choice h3 { font-size: 21px; font-weight: 900; }
+.choice p { font-size: 14px; color: var(--ink-2); flex: 1; }
+.choice-strip { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.choice-strip span::before { content: '✓'; color: var(--forest); font-weight: 800; margin-right: 6px; }
+
 /* Sticky mobile CTA */
 .sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(244,239,232,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); display: none; z-index: 50; }
 
 @media (max-width: 720px) {
   section { padding: 36px 0; }
-  .steps, .guar-grid, .fit-grid { grid-template-columns: 1fr; }
+  .steps, .guar-grid, .fit-grid, .choice-grid { grid-template-columns: 1fr; }
   .pkg { grid-template-columns: 1fr; }
   .pkg-left { border-right: none; border-bottom: 1px solid var(--line); }
   .pkg.featured .pkg-left { border-bottom-color: var(--forest); }
-  .sticky { display: block; }
+  body.on-packages .sticky { display: block; }
   .calendly-inline-widget { height: 680px; }
   .hero-ctas { max-width: none; }
 }
@@ -148,40 +160,46 @@ footer a { color: var(--ink-3); }
 
 <div class="banner">Masterclass pricing: <b>30% off all three packages</b> + $5,000 in bonuses. Ends when the live masterclass ends.</div>
 
-<!-- HERO -->
+<!-- SCREEN 1: THE CHOICE -->
+<div class="screen" id="screen-choice">
 <section class="hero">
   <div class="wrap">
     <div class="logo">Krow Med Spa Growth</div>
     <span class="eyebrow">For med spa owners doing $1M+</span>
-    <h1>Find out exactly where your practice is leaking revenue, and what to fix first.</h1>
-    <p class="lead">It's not a lead problem. It's what happens between the lead and the chair. Book a free 30-minute Profit Strategy Call and we'll look at your numbers together.</p>
-    <div class="hero-ctas">
-      <a href="#book" class="btn btn-terra">Book my free Profit Strategy Call<small>Booking tonight locks in 30% off every package.</small></a>
-      <span class="hero-note">Already know you want the Strategy Sprint? <a href="#packages" class="text-link">Get it directly →</a></span>
+    <h1>Two ways forward.</h1>
+    <p class="lead">It's not a lead problem. It's what happens between the lead and the chair. Pick how you want to start.</p>
+    <div class="choice-grid">
+      <div class="card choice">
+        <span class="eyebrow">Ready to grow</span>
+        <h3>I know what I want.</h3>
+        <p>See all three packages, what's included and the guarantees, and start today.</p>
+        <a href="#packages" class="btn btn-forest btn-block" data-go="packages">Show me the packages →</a>
+      </div>
+      <div class="card choice">
+        <span class="eyebrow">Free Profit Strategy Call</span>
+        <h3>I want to talk first.</h3>
+        <p>30 minutes on your numbers. We name your biggest leaks and work out the right fit. Booking tonight keeps the 30% off.</p>
+        <a href="#book" class="btn btn-terra btn-block" data-go="book">Book a free call →</a>
+      </div>
+    </div>
+    <div class="choice-strip">
+      <span>30% off all three packages tonight</span>
+      <span>$5,000 in bonuses</span>
+      <span>Every package guaranteed</span>
     </div>
   </div>
 </section>
+</div>
 
-<!-- WHAT HAPPENS ON THE CALL -->
-<section style="padding-top:12px;">
-  <div class="wrap">
-    <span class="eyebrow">The Profit Strategy Call</span>
-    <h2>30 minutes. Your numbers. A clear answer.</h2>
-    <div class="steps">
-      <div class="card step"><div class="step-num">1</div><h3>We look at your practice</h3><p>Revenue, rebooking, membership, lead response and your lapsed patient list. The five systems from the masterclass.</p></div>
-      <div class="card step"><div class="step-num">2</div><h3>We name your biggest leaks</h3><p>The three places you're losing the most money, in order, with the math behind each one.</p></div>
-      <div class="card step"><div class="step-num">3</div><h3>We work out the right fit</h3><p>Which package makes sense for your practice, or whether one does at all. No pressure either way.</p></div>
-    </div>
-    <div class="callout">Worst case: you leave with your three biggest leaks named and the order to fix them in. That's yours to keep, whether you work with us or not.</div>
-  </div>
-</section>
-
+<!-- SCREEN 2: PACKAGES -->
+<div class="screen" id="screen-packages">
 <!-- PACKAGES -->
-<section id="packages">
+<section>
   <div class="wrap">
+    <a href="#" class="back" data-go="choice">← Back</a>
     <span class="eyebrow">Three ways to work together</span>
     <h2>From a 10&#8209;day diagnostic to a 6&#8209;month build. The entry option is under $2,000.</h2>
-    <p class="sub">Not sure which fits? That's what the call is for. Book it and we'll work it out with your numbers.</p>
+    <p class="sub">Not sure which fits? <a href="#book" class="text-link" data-go="book">Book a free call first</a> and we'll work it out with your numbers.</p>
 
     <div class="pkgs">
 
@@ -208,8 +226,8 @@ footer a { color: var(--ink-3); }
           </div>
           <div class="guar"><span>✓</span><span>$100,000 in documented added revenue in 6 months, or we keep working at no charge until we hit it.</span></div>
           <div class="pkg-ctas">
-            <a href="#book" class="btn btn-outline btn-block">Book a call to start the Accelerator →</a>
-            <span class="alt">Starts on your Profit Strategy Call, so we can set your $100K target together.</span>
+            <a href="#" class="btn btn-forest btn-block js-accelerator" target="_blank" rel="noopener" onclick="trackCheckout('scale-accelerator', 17997)">Start the Scale Accelerator for $17,997 →</a>
+            <span class="alt">Secure checkout. Or <a href="#book" class="text-link" data-go="book">book a call first</a>.</span>
           </div>
         </div>
       </div>
@@ -237,8 +255,8 @@ footer a { color: var(--ink-3); }
           </div>
           <div class="guar"><span>✓</span><span>$30,000 in documented improvement in 90 days, or a full refund.</span></div>
           <div class="pkg-ctas">
-            <a href="#book" class="btn btn-forest btn-block">Book a call to start the Analysis →</a>
-            <span class="alt">Starts on your Profit Strategy Call, so we can check it's the right fit first.</span>
+            <a href="#" class="btn btn-terra btn-block js-analysis" target="_blank" rel="noopener" onclick="trackCheckout('med-spa-performance-analysis', 5950)">Start the Performance Analysis for $5,950 →</a>
+            <span class="alt">Secure checkout. Or <a href="#book" class="text-link" data-go="book">book a call first</a>.</span>
           </div>
         </div>
       </div>
@@ -266,8 +284,8 @@ footer a { color: var(--ink-3); }
           </div>
           <div class="guar"><span>✓</span><span>We find at least $20,000 in recoverable revenue, or a full refund.</span></div>
           <div class="pkg-ctas">
-            <a href="#" class="btn btn-terra btn-block js-sprint" target="_blank" rel="noopener" onclick="trackCheckout('strategy-sprint', 1960)">Get the Strategy Sprint for $1,960 →</a>
-            <span class="alt">Secure checkout. Or <a href="#book" class="text-link">book a call first</a>.</span>
+            <a href="#" class="btn btn-forest btn-block js-sprint" target="_blank" rel="noopener" onclick="trackCheckout('strategy-sprint', 1960)">Get the Strategy Sprint for $1,960 →</a>
+            <span class="alt">Secure checkout. Or <a href="#book" class="text-link" data-go="book">book a call first</a>.</span>
           </div>
         </div>
       </div>
@@ -281,7 +299,7 @@ footer a { color: var(--ink-3); }
   <div class="wrap">
     <span class="eyebrow">Start any package from tonight</span>
     <h2>$5,000 in bonuses, built for your practice.</h2>
-    <p class="sub">Included with any package started from tonight: the Sprint bought here, or any package started from a Profit Strategy Call booked tonight. Same deadline as the 30% off.</p>
+    <p class="sub">Included with any package started from tonight: bought here, or started from a Profit Strategy Call booked tonight. Same deadline as the 30% off.</p>
     <div class="card" style="margin-top:20px;padding-top:6px;padding-bottom:6px;">
       <div class="bonus">
         <div>
@@ -378,13 +396,41 @@ footer a { color: var(--ink-3); }
     <details><summary>Does it work with my EMR or booking software?</summary><p>Yes. Everything runs off data you already have: last visit date, last treatment and contact details. Every EMR we've seen in a med spa has that. We'll check your setup on the call.</p></details>
     <details><summary>My market is different, or I'm in a small town.</summary><p>Usually that works in your favour. In a smaller market every lapsed patient and every lead matters more, because there are fewer of them. The systems are the same and the numbers scale to your size. And that's what the guarantee covers: if we don't find the money, you get your money back.</p></details>
     <details><summary>What's the difference between the Sprint and the Performance Analysis?</summary><p>The Sprint finds the leaks and gives you the roadmap, and you implement. The Performance Analysis does that, then Kyle works with you for 90 days to make sure the fixes happen. Most $1M+ practices end up in the Analysis. If you start with the Sprint, the fee credits toward the Analysis later.</p></details>
-    <details><summary>Why start with a call instead of just buying?</summary><p>Because the right package depends on your numbers, and the Analysis and Accelerator guarantees are set against your own baseline. The call takes 30 minutes, it's free, and booking it tonight locks in the 30% off and the bonuses.</p></details>
+    <details><summary>Should I buy now or book a call first?</summary><p>If you already know which package you want, start it here and the 30% off and bonuses apply straight away. If you're not sure, book the free 30-minute call. Booking it tonight keeps the 30% off and the bonuses, and we'll work out the right package with your numbers.</p></details>
     <details><summary>I need to think about it.</summary><p>That's fair. The call is free, and booking it tonight locks in the 30% whether or not you go ahead. Book it, sleep on it, and if it's not for you, you still leave with your biggest leaks named. The only thing that goes away tonight is the 30%.</p></details>
   </div>
 </section>
 
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="card" style="text-align:center;">
+      <h2 style="margin-bottom:6px;">Not sure which one fits?</h2>
+      <p class="sub" style="margin:0 auto 16px;">Book a free 30-minute Profit Strategy Call. Booking tonight keeps the 30% off and the bonuses.</p>
+      <a href="#book" class="btn btn-terra" data-go="book">Book a free call →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SCREEN 3: BOOKING -->
+<div class="screen" id="screen-book">
+<!-- WHAT HAPPENS ON THE CALL -->
+<section>
+  <div class="wrap">
+    <a href="#" class="back" data-go="choice">← Back</a>
+    <span class="eyebrow">The Profit Strategy Call</span>
+    <h2>30 minutes. Your numbers. A clear answer.</h2>
+    <div class="steps">
+      <div class="card step"><div class="step-num">1</div><h3>We look at your practice</h3><p>Revenue, rebooking, membership, lead response and your lapsed patient list. The five systems from the masterclass.</p></div>
+      <div class="card step"><div class="step-num">2</div><h3>We name your biggest leaks</h3><p>The three places you're losing the most money, in order, with the math behind each one.</p></div>
+      <div class="card step"><div class="step-num">3</div><h3>We work out the right fit</h3><p>Which package makes sense for your practice, or whether one does at all. No pressure either way.</p></div>
+    </div>
+    <div class="callout">Worst case: you leave with your three biggest leaks named and the order to fix them in. That's yours to keep, whether you work with us or not.</div>
+  </div>
+</section>
+
 <!-- BOOKING -->
-<section class="book" id="book">
+<section class="book">
   <div class="wrap">
     <span class="eyebrow">Book tonight, keep the 30% off</span>
     <h2>Book your free Profit Strategy Call.</h2>
@@ -396,29 +442,45 @@ footer a { color: var(--ink-3); }
     <p class="sub" style="margin-top:16px;font-size:13px;">Calendar not loading? <a href="https://calendly.com/kylemicallef01/strategy-session" class="text-link js-calendly-link" target="_blank" rel="noopener">Open the booking page →</a></p>
   </div>
 </section>
+</div>
 
 <footer>
   <div class="wrap">© Krow Med Spa Growth · heykrow.com · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div>
 </footer>
 
-<div class="sticky"><a href="#book" class="btn btn-terra btn-block">Book my free call · keep 30% off</a></div>
+<div class="sticky"><a href="#book" class="btn btn-terra btn-block" data-go="book">Not sure? Book a free call · keep 30% off</a></div>
 
 <script>
   // Links from the single-source config
   (function () {
     if (!window.KROW) return;
     document.querySelectorAll('.js-sprint').forEach(function (el) { el.href = KROW.STRIPE_SPRINT_URL; });
+    document.querySelectorAll('.js-analysis').forEach(function (el) { el.href = KROW.STRIPE_ANALYSIS_URL; });
+    document.querySelectorAll('.js-accelerator').forEach(function (el) { el.href = KROW.STRIPE_ACCELERATOR_URL; });
     document.querySelectorAll('.js-calendly-link').forEach(function (el) { el.href = KROW.CALENDLY_URL; });
     document.querySelectorAll('.js-calendly-widget').forEach(function (el) { el.setAttribute('data-url', KROW.CALENDLY_URL + '?hide_gdpr_banner=1'); });
   })();
 
-  // Hide the sticky bar once the booking calendar is on screen
-  (function () {
-    var bar = document.querySelector('.sticky'), book = document.getElementById('book');
-    if (!bar || !book || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (e) { bar.style.transform = e[0].isIntersecting ? 'translateY(120%)' : ''; }, { threshold: 0.05 }).observe(book);
-    bar.style.transition = 'transform .2s';
-  })();
+  // Three screens: choice, packages, book. Each has its own URL hash (/checkout#packages, /checkout#book),
+  // so the back button and back swipe work, and a direct link can open a screen.
+  var SCREENS = ['choice', 'packages', 'book'];
+  function show(name, push) {
+    if (SCREENS.indexOf(name) < 0) name = 'choice';
+    SCREENS.forEach(function (s) { document.getElementById('screen-' + s).classList.toggle('active', s === name); });
+    document.body.classList.toggle('on-packages', name === 'packages');
+    if (push) history.pushState({ screen: name }, '', name === 'choice' ? location.pathname : '#' + name);
+    window.scrollTo(0, 0);
+    if (window.fbq && name !== 'choice') fbq('trackCustom', 'CheckoutPath', { path: name });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    show(a.getAttribute('data-go'), true);
+  });
+  window.addEventListener('popstate', function () { show(location.hash.slice(1) || 'choice', false); });
+  history.replaceState({ screen: location.hash.slice(1) || 'choice' }, '');
+  show(location.hash.slice(1) || 'choice', false);
 </script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 

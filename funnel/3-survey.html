@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 
-  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 17 &bull; 7 PM EST</div>
 
   <div class="glass">
     <div class="card-hdr">You're Almost Registered &mdash; 5 Quick Questions</div>
@@ -183,6 +183,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           source:       'survey-complete',
+          hero_variant: KROW.HERO || 'plain',
           email:        localStorage.getItem('funnel_email') || '',
           is_owner:     isOwner ? 'yes' : 'no',
           revenue:      answers['q1'] || '',

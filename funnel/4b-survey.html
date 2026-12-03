@@ -11,7 +11,7 @@
 <body>
 <div class="wrap">
 
-  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 3 &bull; 7 PM EST</div>
+  <div class="top-bar js-topbar">Free LIVE Masterclass &bull; Thursday, Dec 17 &bull; 7 PM EST</div>
 
   <!-- HEADER -->
   <div class="glass">
@@ -198,6 +198,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           source:          'deeper-survey-complete',
+          hero_variant:    KROW.HERO || 'plain',
           name:            storedName,
           email:           storedEmail,
           blocker:         answers['q1'] || '',

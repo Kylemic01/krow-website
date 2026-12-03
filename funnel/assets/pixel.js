@@ -18,7 +18,8 @@
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
 
   fbq('init', KROW.META_PIXEL_ID);
-  fbq('track', 'PageView');
+  var hero = KROW.HERO || 'plain';   // ad heading tag, see config.js
+  fbq('track', 'PageView', { hero_variant: hero });
 
   function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 
@@ -29,7 +30,7 @@
   var alreadySent = get('funnel_vc_sent_for') === registeredEmail;
 
   if (registeredEmail && qualifies && !alreadySent) {
-    fbq('track', 'ViewContent', { content_name: 'Qualified Registration' });
+    fbq('track', 'ViewContent', { content_name: 'Qualified Registration', content_category: hero, hero_variant: hero });
     try { localStorage.setItem('funnel_vc_sent_for', registeredEmail); } catch (e) {}
   }
 })();

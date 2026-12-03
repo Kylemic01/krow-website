@@ -14,8 +14,8 @@ window.KROW = {
 
   // ── WEBINAR DATE / TIME ───────────────────────────────────────────────────
   // Format examples: 'Thursday, November 18' / 'Tue, Nov 18'
-  WEBINAR_DATE_LONG:   'Thursday, December 3',  // e.g. 'Thursday, November 18'
-  WEBINAR_DATE_SHORT:  'Thu, Dec 3',             // e.g. 'Tue, Nov 18'
+  WEBINAR_DATE_LONG:   'Thursday, December 17',  // e.g. 'Thursday, November 18'
+  WEBINAR_DATE_SHORT:  'Thu, Dec 17',             // e.g. 'Tue, Nov 18'
   WEBINAR_TIME:        '7:00 PM EST',
   WEBINAR_DAY:         'Thursday',              // plain day name for sentences
   WEBINAR_DURATION:    '90 minutes',
@@ -30,16 +30,16 @@ window.KROW = {
     return this.WEBINAR_DATE_LONG + ' at ' + this.WEBINAR_TIME;
   },
 
-  // Top-bar banner text: e.g. "Free LIVE Masterclass • Thu, Dec 3 • 7:00 PM EST"
+  // Top-bar banner text: e.g. "Free LIVE Masterclass • Thu, Dec 17 • 7:00 PM EST"
   get WEBINAR_TOPBAR() {
     return 'Free LIVE Masterclass \u2022 ' + this.WEBINAR_DATE_SHORT + ' \u2022 ' + this.WEBINAR_TIME;
   },
 
   // ── LINKS (fill in before launch) ─────────────────────────────────────────
   CALENDLY_URL:     'https://calendly.com/kylemicallef01/strategy-session',
-  // Webinar start in UTC (Thu Dec 3, 7:00 PM EST = Dec 4 00:00 UTC). Change this with the date above.
-  WEBINAR_START_UTC: '20261204T000000Z',
-  WEBINAR_END_UTC:   '20261204T013000Z',  // start + 90 minutes
+  // Webinar start in UTC (Thu Dec 17, 7:00 PM EST = Dec 18 00:00 UTC). Change this with the date above.
+  WEBINAR_START_UTC: '20261218T000000Z',
+  WEBINAR_END_UTC:   '20261218T013000Z',  // start + 90 minutes
 
   // Google Calendar "add event" link, built from the date above. No need to edit.
   get ADD_TO_CAL_URL() {
@@ -71,3 +71,25 @@ window.KROW = {
   META_PIXEL_ID: '29018751841125672',
 
 };
+
+/**
+ * AD HEADING TAG (landing page hero variant)
+ * ==========================================
+ * Ads link to /masterclass?v=<tag>. The tag is saved here on the first page that loads
+ * (config.js is on every funnel page) and read back by the landing page hero, the Meta pixel
+ * and every n8n webhook post, so each registration and survey answer carries its heading.
+ * Valid tags and their headings: docs/master-messaging.md (LANDING PAGE HERO VARIANTS BY AD).
+ * A tag in the URL wins and replaces the saved one. No tag and nothing saved = 'plain'.
+ */
+(function () {
+  var TAGS = ['plain', 'outcome', 'plateau', 'lapsed', 'leakage', 'bottleneck'];
+  var tag = '';
+  try { tag = (new URLSearchParams(location.search).get('v') || '').toLowerCase(); } catch (e) {}
+  if (TAGS.indexOf(tag) === -1) {
+    tag = '';
+    try { tag = localStorage.getItem('funnel_hero') || ''; } catch (e) {}
+    if (TAGS.indexOf(tag) === -1) tag = 'plain';
+  }
+  try { localStorage.setItem('funnel_hero', tag); } catch (e) {}
+  window.KROW.HERO = tag;
+})();

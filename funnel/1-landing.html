@@ -514,18 +514,15 @@ h1 {
     <div class="hero">
       <div class="badge"><span class="dot"></span>Free Live Masterclass &bull; Limited Spots</div>
       <div class="qualifier">only for <strong>Med Spa owners doing $1&ndash;5M</strong></div>
-      <h1>5 Revenue Systems the <span class="hl">Top 5%</span> of Med Spas Are Using</h1>
-      <p class="proof-line">
-        What the top 5% of med spas are doing,<br>
-        <span class="proof-hl">based on studying 100+ independent med spas</span>
-      </p>
+      <h1 id="hero-h1">I Studied <span class="hl">100 Med Spas</span>: The 5 Revenue Systems Behind the Fastest-Growing Spas</h1>
+      <p class="proof-line" id="hero-sub">A complete breakdown of the revenue systems behind every practice that's actually scaling, with the math modelled live for your numbers.</p>
       <div class="countdown">
         <div class="cd-unit"><span class="cd-num" id="cd-d">00</span><span class="cd-label">Days</span></div>
         <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-label">Hours</span></div>
         <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-label">Min</span></div>
         <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-label">Sec</span></div>
       </div>
-      <div class="date-line">Thursday, December 3 &middot; 7 PM Eastern &middot; 90 minutes</div>
+      <div class="date-line">Thursday, December 17 &middot; 7 PM Eastern &middot; 90 minutes</div>
       <a href="/quiz" class="cta-btn">
         I Want to Attend the Free Webinar
         <span class="sub">Free &bull; <span class="js-datetime"></span></span>
@@ -615,8 +612,44 @@ h1 {
 </div>
 
 <script>
+  // Hero swap by ad tag (?v=plain|outcome|plateau|lapsed|leakage|bottleneck). The tag is resolved
+  // and saved in config.js as KROW.HERO. Copy source of truth: docs/master-messaging.md.
+  (function () {
+    var HEROES = {
+    "plain": [
+        "I Studied <span class=\"hl\">100 Med Spas</span>: The 5 Revenue Systems Behind the Fastest-Growing Spas",
+        "A complete breakdown of the revenue systems behind every practice that's actually scaling, with the math modelled live for your numbers."
+    ],
+    "outcome": [
+        "I Studied <span class=\"hl\">100 Med Spas</span>: How the Fastest-Growing Ones Get to 3&times; Revenue",
+        "The 5 revenue systems behind it, modelled live for your revenue level. Free, 90 minutes."
+    ],
+    "plateau": [
+        "Fully Booked, not growing? I Studied <span class=\"hl\">100 Med Spas</span> to Find Out Why",
+        "Promos, social and price cuts didn't move it. Here are the 5 revenue systems behind the med spas that broke through."
+    ],
+    "lapsed": [
+        "I Studied <span class=\"hl\">100 Med Spas</span>: How to stop starting every Month at Zero",
+        "The systems behind the med spas that earn more from patients they already have. No new ads, no new patients."
+    ],
+    "leakage": [
+        "I Studied <span class=\"hl\">100 Med Spas</span>: How to stop losing Leads",
+        "Slow replies, missed follow-up, the checkout gap. What the top med spas do instead, modelled live for your numbers."
+    ],
+    "bottleneck": [
+        "I Studied <span class=\"hl\">100 Med Spas</span>: How a $1M+ Spa Runs Without You in Every Decision",
+        "The 5 systems that move the work off the owner, so more patients don't mean more hours."
+    ]
+};
+    var v = (window.KROW && KROW.HERO) || 'plain';
+    if (!HEROES[v]) v = 'plain';
+    var h1 = document.getElementById('hero-h1'), sub = document.getElementById('hero-sub');
+    if (h1) h1.innerHTML = HEROES[v][0];
+    if (sub) sub.textContent = HEROES[v][1];
+  })();
+
   // Countdown to webinar
-  var target = new Date('2026-12-03T19:00:00-05:00').getTime();
+  var target = new Date('2026-12-17T19:00:00-05:00').getTime();
   function tick() {
     var diff = Math.max(0, target - Date.now());
     var d = Math.floor(diff / 86400000);

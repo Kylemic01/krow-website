@@ -72,6 +72,24 @@ window.KROW = {
 
 };
 
+// ── ORGANIC VISITORS DON'T FIRE THE PIXEL ─────────────────────────────────
+// The heykrow.com home-page button sends people to /quiz?src=site. Anyone who arrives
+// that way is marked organic in this browser, and META_PIXEL_ID is blanked so every
+// pixel on every funnel page stays off (PageView, ViewContent, Schedule, all of it).
+// Ad traffic is never affected: it has no src=site, and a visit carrying fbclid, a
+// Facebook/Instagram utm_source or ?src=ad clears the organic mark straight away.
+// To test an ad link in a browser you've used organically, add ?src=ad to the URL.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var paid = q.has('fbclid') || q.get('src') === 'ad' ||
+               /^(fb|facebook|meta|ig|instagram)/i.test(q.get('utm_source') || '');
+    if (paid) localStorage.removeItem('krow_organic');
+    else if (q.get('src') === 'site') localStorage.setItem('krow_organic', '1');
+    if (!paid && localStorage.getItem('krow_organic') === '1') window.KROW.META_PIXEL_ID = '';
+  } catch (e) {}
+})();
+
 /**
  * AD HEADING TAG (landing page hero variant)
  * ==========================================

@@ -470,7 +470,7 @@ footer a { color: var(--ink-3); }
     document.body.classList.toggle('on-packages', name === 'packages');
     if (push) history.pushState({ screen: name }, '', name === 'choice' ? location.pathname : '#' + name);
     window.scrollTo(0, 0);
-    if (window.fbq && name !== 'choice') fbq('trackCustom', 'CheckoutPath', { path: name });
+    if (window.fbq && window.KROW && KROW.META_PIXEL_ID && name !== 'choice') fbq('trackCustom', 'CheckoutPath', { path: name });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-go]');
@@ -497,11 +497,11 @@ footer a { color: var(--ink-3); }
     fbq('track', 'ViewContent', { content_name: 'Webinar Checkout Page', content_category: 'Checkout', currency: 'USD' });
   }
   function trackCheckout(name, price) {
-    if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: name, value: price, currency: 'USD' });
+    if (window.fbq && KROW.META_PIXEL_ID) fbq('track', 'InitiateCheckout', { content_name: name, value: price, currency: 'USD' });
   }
   // Calendly booking completed -> Schedule event
   window.addEventListener('message', function (e) {
-    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled' && window.fbq) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled' && window.fbq && KROW.META_PIXEL_ID) {
       fbq('track', 'Schedule', { content_name: 'Profit Strategy Call' });
     }
   });

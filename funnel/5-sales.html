@@ -684,19 +684,22 @@
   });
 
   const META_PIXEL_ID = KROW.META_PIXEL_ID;
-  fbq('init', META_PIXEL_ID);
-  fbq('track', 'PageView');
+  if (META_PIXEL_ID) {   // blank for organic visitors, see config.js
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
 
-  // Fire ViewContent when user lands on this page
-  fbq('track', 'ViewContent', {
-    content_name: 'Webinar Sales Page',
-    content_category: 'Checkout',
-    value: 3997,
-    currency: 'USD'
-  });
+    // Fire ViewContent when user lands on this page
+    fbq('track', 'ViewContent', {
+      content_name: 'Webinar Sales Page',
+      content_category: 'Checkout',
+      value: 3997,
+      currency: 'USD'
+    });
+  }
 
   // Fire InitiateCheckout when a specific offer button is clicked
   function fireViewContent(offerName, price) {
+    if (!META_PIXEL_ID) return;
     fbq('track', 'InitiateCheckout', {
       content_name: offerName,
       value: price,

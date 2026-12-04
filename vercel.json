@@ -55,6 +55,11 @@
       "source": "/funnel/6-checkout",
       "destination": "/checkout",
       "permanent": false
+    },
+    {
+      "source": "/funnel/7-playbook",
+      "destination": "/playbook",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -101,6 +106,10 @@
     {
       "source": "/checkout",
       "destination": "/funnel/6-checkout"
+    },
+    {
+      "source": "/playbook",
+      "destination": "/funnel/7-playbook"
     }
   ]
 }

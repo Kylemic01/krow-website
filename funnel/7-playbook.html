@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Systems Playbook — Krow</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F4EFE8;
+  --cream-line: #E2D9CC;
+  --forest: #1B4D35;
+  --forest-dark: #143829;
+  --terra: #C46840;
+  --terra-dark: #A85530;
+  --green: #2db44a;
+  --green-ink: #1f8a37;
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --ink-2: #4b5563;
+  --ink-3: #8a8f98;
+  --line: #e5e7eb;
+  --font: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--cream);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.doc {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--white);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--forest);
+  padding: 44px 48px 40px;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.k-mark {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: var(--terra);
+  color: var(--white);
+  display: grid; place-items: center;
+  font-weight: 900; font-size: 14px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.header-eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--terra); margin-bottom: 12px;
+}
+.header h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.header p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.5);
+  max-width: 480px;
+}
+
+/* ── BODY ── */
+.body { padding: 0 48px 56px; }
+
+/* ── INTRO ── */
+.intro {
+  padding: 32px 0 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+.intro p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.intro p + p { margin-top: 10px; }
+.intro strong { color: var(--black); font-weight: 700; }
+
+/* ── MODULE CARD ── */
+.module {
+  margin-bottom: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white);
+}
+.module-header {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--forest);
+}
+.module-num {
+  width: 32px; height: 32px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.05em;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.module-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 2px;
+}
+.module-title {
+  font-size: 17px; font-weight: 800;
+  color: var(--white); letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.module-body { padding: 22px; }
+.module-desc {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  margin-bottom: 18px;
+}
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-card {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--cream-line);
+}
+.stat-card.good {
+  background: #f0faf2;
+  border-color: #b6e5c0;
+}
+.stat-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+}
+.stat-card.good .stat-label { color: var(--green-ink); opacity: 0.75; }
+.stat-value {
+  font-size: 20px; font-weight: 900;
+  letter-spacing: -0.02em; line-height: 1.1;
+  color: var(--black);
+}
+.stat-card.good .stat-value { color: var(--green-ink); }
+.stat-note {
+  font-size: 11.5px; color: var(--ink-3);
+  margin-top: 4px; line-height: 1.4;
+}
+
+/* ── CHECKLIST ── */
+.checks { margin-bottom: 18px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  transition: color .15s;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { color: var(--black); }
+.check-item.done { color: var(--ink-3); }
+.check-item.done .check-text { text-decoration: line-through; }
+.check-box {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--cream-line);
+  background: var(--white);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: grid; place-items: center;
+  transition: background .15s, border-color .15s;
+  font-size: 11px; font-weight: 700;
+  color: var(--white);
+}
+.check-item.done .check-box {
+  background: var(--green-ink);
+  border-color: var(--green-ink);
+}
+.check-item.done .check-box::after { content: '✓'; }
+
+/* ── TAKEAWAY ── */
+.takeaway {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  background: rgba(196,104,64,0.07);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(196,104,64,0.2);
+}
+.takeaway-bar {
+  width: 3px;
+  background: var(--terra);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.takeaway p {
+  font-size: 13.5px; font-weight: 600;
+  line-height: 1.55; color: var(--terra-dark);
+}
+
+/* ── SYSTEM SUMMARY ── */
+.summary {
+  background: var(--forest);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.summary-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 18px;
+}
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 14px;
+}
+.sum-row:last-child { border-bottom: none; }
+.sum-row .name { color: rgba(255,255,255,0.5); font-weight: 500; }
+.sum-row .val { color: var(--white); font-weight: 700; }
+
+/* ── CTA ── */
+.cta-block {
+  border: 2px solid var(--forest);
+  border-radius: 14px;
+  padding: 36px 32px;
+  text-align: center;
+  margin-bottom: 48px;
+  background: var(--white);
+}
+.cta-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--terra-dark);
+  margin-bottom: 10px;
+}
+.cta-block h3 {
+  font-size: 22px; font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+.cta-block p {
+  font-size: 14px; color: var(--ink-2);
+  line-height: 1.65;
+  margin-bottom: 22px;
+  max-width: 380px;
+  margin-left: auto; margin-right: auto;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--forest);
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.footer-brand {
+  display: flex; align-items: center; gap: 8px;
+}
+.footer .k-mark { width: 24px; height: 24px; font-size: 12px; border-radius: 5px; }
+.footer-name {
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+.footer-tagline {
+  font-size: 12px; color: rgba(255,255,255,0.3);
+}
+
+/* ── PACKAGE SECTION ── */
+.pkg-section {
+  margin-bottom: 36px;
+}
+.pkg-section-head {
+  margin-bottom: 16px;
+}
+.pkg-section-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--terra-dark);
+  margin-bottom: 6px;
+}
+.pkg-section-title {
+  font-size: 20px; font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+.pkg-expiry-note {
+  font-size: 12px; font-weight: 600;
+  color: var(--terra);
+}
+.packages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pkg-card {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  overflow: hidden;
+}
+.pkg-card.popular {
+  border: 2px solid var(--forest);
+}
+.pkg-left {
+  background: var(--cream);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid var(--line);
+}
+.pkg-card.popular .pkg-left {
+  background: #eaf3ed;
+  border-right-color: var(--forest);
+}
+.pkg-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--forest); opacity: 0.7;
+}
+.pkg-name {
+  font-size: 14px; font-weight: 800; line-height: 1.25;
+}
+.pkg-price-row {
+  display: flex; align-items: baseline;
+  gap: 7px; flex-wrap: wrap; margin-top: 2px;
+}
+.pkg-price {
+  font-size: 22px; font-weight: 900;
+  letter-spacing: -0.025em;
+}
+.pkg-price-regular {
+  font-size: 12px; color: var(--ink-3);
+  text-decoration: line-through;
+}
+.most-popular-badge {
+  display: inline-block;
+  background: var(--forest);
+  color: var(--white);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-top: 4px;
+  width: fit-content;
+}
+.pkg-right {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+.pkg-includes-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+}
+.pkg-includes {
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.5;
+}
+.pkg-includes li {
+  list-style: none;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 2px;
+}
+.pkg-includes li::before {
+  content: '–';
+  position: absolute; left: 0;
+  color: var(--ink-3);
+}
+.pkg-guarantee {
+  display: flex; align-items: center; gap: 6px;
+  background: #f4faf6;
+  border-radius: 7px; padding: 6px 10px;
+  border: 1px solid #c8e6d2;
+}
+.pkg-card.popular .pkg-guarantee {
+  background: #e8f5ed; border-color: #a8d4b5;
+}
+.pkg-guarantee-icon {
+  color: var(--forest); font-size: 12px;
+  flex-shrink: 0; font-weight: 700;
+}
+.pkg-guarantee-text {
+  font-size: 11.5px; color: var(--forest);
+  font-weight: 600; line-height: 1.3;
+}
+.pkg-cta {
+  display: block; width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 700;
+  text-decoration: none; text-align: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.pkg-cta:hover { opacity: 0.85; }
+.pkg-cta.forest { background: var(--forest); color: var(--white); border: none; }
+.pkg-cta.outline { background: transparent; color: var(--forest); border: 1.5px solid var(--forest); }
+.pkg-below {
+  margin-top: 10px;
+  font-size: 12.5px; color: var(--ink-3);
+  text-align: center;
+}
+
+@media(max-width:620px){
+  .pkg-card { grid-template-columns: 1fr; }
+  .pkg-left { border-right: none; border-bottom: 1px solid var(--line); }
+  .pkg-card.popular .pkg-left { border-bottom-color: var(--forest); }
+}
+
+@media(max-width:620px){
+  .header { padding: 36px 24px 32px; }
+  .body { padding: 0 24px 40px; }
+  .footer { padding: 20px 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .stats { grid-template-columns: 1fr; }
+  .cta-block { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="brand-mark">
+    <div class="k-mark">K</div>
+    <span class="brand-name">Krow</span>
+  </div>
+  <div class="header-eyebrow">Profit Systems Playbook</div>
+  <h1>The five systems.<br>Your reference guide.</h1>
+  <p>Benchmarks, frameworks, and action items for each of the five revenue systems. Use it to identify what to build first and track progress as you implement.</p>
+</div>
+
+<div class="body">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>Most practices plateau not because of effort but because of <strong>five specific systems that aren't running</strong>. This playbook covers each one — what good looks like, the numbers that matter, and what to actually do.</p>
+    <p>Click any checklist item to mark it done as you build. Use it alongside your team.</p>
+  </div>
+
+  <!-- MODULE 1 -->
+  <div class="module">
+    <div class="module-header">
+      <div class="module-num">01</div>
+      <div>
+        <div class="module-label">Module 1</div>
+        <div class="module-title">The Reactivation Engine</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <p class="module-desc">Every practice has patients who visited once and went quiet. Most were never followed up with — not because they weren't interested, but because there was no system. A segmented, automated reactivation sequence turns that dormant database into a reliable revenue source.</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">No system</div>
+          <div class="stat-value">$0</div>
+          <div class="stat-note">Database exists. No one touches it.</div>
+        </div>
+        <div class="stat-card good">
+          <div class="stat-label">Top 5% — automated</div>
+          <div class="stat-value">$256K–$384K / yr</div>
+          <div class="stat-note">From patients already in the database</div>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Database segmented by time since last visit — 30 / 60 / 90 / 120+ day buckets</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">3-touch sequence: SMS day 1 · Email day 3 · Personal follow-up day 7</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Messages tied to last service or stated goal — not generic "we miss you"</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Sequence is automated — triggers on days since last appointment, not a calendar reminder</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Running at least 4× per year</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-bar"></div>
+        <p>Target response rate on a segmented, automated sequence: 10–15%. Unsegmented blast: 3%. The database is the asset. The system is what captures it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="module">
+    <div class="module-header">
+      <div class="module-num">02</div>
+      <div>
+        <div class="module-label">Module 2</div>
+        <div class="module-title">The Membership System</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <p class="module-desc">Without a membership, every month starts at zero. A three-tier structure gives your practice a recurring revenue floor before a single new appointment is booked. Members return more often, spend more annually, and refer more than transactional patients.</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Middle — 1 tier, 60–100 members</div>
+          <div class="stat-value">$6K–$15K / mo</div>
+          <div class="stat-note">Better than nothing. No upgrade path.</div>
+        </div>
+        <div class="stat-card good">
+          <div class="stat-label">Top 5% — 3 tiers, 280–380 members</div>
+          <div class="stat-value">$90K–$140K / mo</div>
+          <div class="stat-note">Monthly recurring before a single new appointment</div>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Three tiers with real treatment value at each level — not a discount card</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Entry tier: easy yes for new patients. Sweet spot: most patients land here on their own. Premium: retails for more than it costs.</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Pitched at every consultation before the patient leaves</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Second touchpoint at checkout — even if they said no at the consultation</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Price is a filter — higher-tier members come back more, stay longer, refer more</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-bar"></div>
+        <p>Consultation pitch + checkout touchpoint, every time — that's the difference between 20 members and 280. The structure matters. The consistency matters more.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="module">
+    <div class="module-header">
+      <div class="module-num">03</div>
+      <div>
+        <div class="module-label">Module 3</div>
+        <div class="module-title">The Consultation &amp; Upsell System</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <p class="module-desc">Most consultations are order windows — the patient asks for one thing, gets it, and leaves. The AEDIC framework turns every appointment into a treatment plan conversation. The patient does 60% of the talking. Higher average ticket from the same provider hour, the same room, the same patient.</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Average — no framework</div>
+          <div class="stat-value">$370–$500</div>
+          <div class="stat-note">Average ticket. Depends who's in the room.</div>
+        </div>
+        <div class="stat-card good">
+          <div class="stat-label">Top 5% — AEDIC framework</div>
+          <div class="stat-value">$800–$1,200</div>
+          <div class="stat-note">Same appointment slot. Same provider hour.</div>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text"><strong>A — Agenda:</strong> Set the frame before anything else. The patient knows what this conversation is before it starts.</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text"><strong>E — Explore:</strong> Find out what they actually want. Not what they booked — what they're trying to achieve.</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text"><strong>D — Diagnose:</strong> Look beyond what they came in for. Most patients book what they've heard of — not necessarily what they need.</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text"><strong>I — Inform:</strong> Three options, every time — single session, series, full program. Most practices only present one.</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text"><strong>C — Confirm &amp; Close:</strong> Tell them what they don't need first. Then prescribe. Close with a choice, not a yes/no question.</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Add-ons offered after treatment starts — not before. That timing change alone: 4% → 40%+ attach rate.</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-bar"></div>
+        <p>The consultation room is either a revenue engine or a delivery desk. AEDIC running consistently: minimum $42,000 more per month in practices we've studied.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="module">
+    <div class="module-header">
+      <div class="module-num">04</div>
+      <div>
+        <div class="module-label">Module 4</div>
+        <div class="module-title">Speed-to-Lead &amp; AI Conversion</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <p class="module-desc">78% of patients go with whoever responds first — not the best provider, the fastest. A lead responded to within 5 minutes converts at 28–42%. The same lead, reached after an hour, converts at less than 5%. The top 5% solve this with an AI agent that fires within 1 minute, 24/7.</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Response after 1 hour</div>
+          <div class="stat-value">&lt;5%</div>
+          <div class="stat-note">Conversion rate — 8–10× worse than sub-5-min response</div>
+        </div>
+        <div class="stat-card good">
+          <div class="stat-label">Response within 5 minutes</div>
+          <div class="stat-value">28–42%</div>
+          <div class="stat-note">Lead-to-booking rate on the exact same lead</div>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Every lead gets a response under 5 minutes — 2pm or 2am</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">AI agent covers after-hours, weekends, and busy in-clinic afternoons</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Reminder sequence personalised to the treatment — answers FAQs, handles objections, builds anticipation</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Lead response time is tracked — most owners think it's 30 min; actual is usually much longer</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-bar"></div>
+        <p>Average across practices that implemented this: 15% → 58% lead-to-booking rate. Same lead volume. 3–4× more appointments booked.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 5 -->
+  <div class="module">
+    <div class="module-header">
+      <div class="module-num">05</div>
+      <div>
+        <div class="module-label">Module 5</div>
+        <div class="module-title">The Acquisition Math</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <p class="module-desc">The practice that can pay the most per new patient — and still be profitable — wins every ad auction. That ceiling is set entirely by patient LTV. Once the first four systems are running, patient value increases significantly, which creates room to outspend competitors and still come out ahead.</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Without systems — patient LTV</div>
+          <div class="stat-value">~$2,500</div>
+          <div class="stat-note">Limited room to spend on acquisition</div>
+        </div>
+        <div class="stat-card good">
+          <div class="stat-label">With systems running — patient LTV</div>
+          <div class="stat-value">$10,000+</div>
+          <div class="stat-note">3–4× the acquisition headroom</div>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Know your current patient LTV — not first-visit revenue, full 12-month value</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Calculate max viable acquisition cost against LTV — never against first appointment value</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Track lead source, cost per lead, cost per booked patient, and 90-day revenue per patient</span></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><span class="check-text">Scale ad spend only once LTV supports it — systems first, fuel second</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-bar"></div>
+        <p>The math either works for you or against you. The systems are the only thing that decides which one.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYSTEM SUMMARY -->
+  <div class="summary">
+    <div class="summary-eyebrow">What each system unlocks</div>
+    <div class="sum-row">
+      <span class="name">01 · Reactivation Engine</span>
+      <span class="val">$256K–$384K / yr</span>
+    </div>
+    <div class="sum-row">
+      <span class="name">02 · Membership System</span>
+      <span class="val">$90K–$140K / mo MRR</span>
+    </div>
+    <div class="sum-row">
+      <span class="name">03 · Consultation System</span>
+      <span class="val">$575K / yr potential</span>
+    </div>
+    <div class="sum-row">
+      <span class="name">04 · Speed-to-Lead</span>
+      <span class="val">$324K / yr potential</span>
+    </div>
+    <div class="sum-row">
+      <span class="name">05 · Acquisition Math</span>
+      <span class="val">Unlocks ad scale</span>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="cta-eyebrow">Ready to find your number?</div>
+    <h3>Book a free strategy call</h3>
+    <p>We'll go through your practice across all five systems, identify which one will move the needle fastest, and map out what to build first.</p>
+    <!-- Calendly inline widget begin -->
+    <div class="calendly-inline-widget" data-url="https://calendly.com/kylemicallef01/strategy-session" style="min-width:320px;height:700px;margin-top:8px;"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    <!-- Calendly inline widget end -->
+  </div>
+
+  <!-- PACKAGES -->
+  <div class="pkg-section">
+    <div class="pkg-section-head">
+      <div class="pkg-section-eyebrow">Or go straight to checkout</div>
+      <div class="pkg-section-title">Choose your package</div>
+      <div class="pkg-expiry-note">&#9679; Webinar pricing — expires tonight</div>
+    </div>
+
+    <div class="packages">
+
+      <!-- Strategy Sprint -->
+      <div class="pkg-card">
+        <div class="pkg-left">
+          <span class="pkg-label">Start here</span>
+          <div class="pkg-name">Strategy Sprint</div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$1,960</span>
+            <span class="pkg-price-regular">$2,800</span>
+          </div>
+        </div>
+        <div class="pkg-right">
+          <div>
+            <div class="pkg-includes-label">What's included</div>
+            <ul class="pkg-includes">
+              <li>Full Business Performance Diagnostic — every leak named with a dollar figure</li>
+              <li>Priority roadmap — exactly what to fix first, second, third</li>
+              <li>Sprint fee credits toward Performance Analysis if you upgrade within 30 days</li>
+            </ul>
+          </div>
+          <div class="pkg-guarantee">
+            <span class="pkg-guarantee-icon">&#10003;</span>
+            <span class="pkg-guarantee-text">Find $20,000 in recoverable revenue or full refund.</span>
+          </div>
+          <a class="pkg-cta outline" data-krow-link="sprint" href="#" target="_blank" rel="noopener">
+            Get the Strategy Sprint &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Med Spa Performance Analysis -->
+      <div class="pkg-card popular">
+        <div class="pkg-left">
+          <span class="pkg-label">Most popular</span>
+          <div class="pkg-name">Med Spa Performance Analysis</div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$5,950</span>
+            <span class="pkg-price-regular">$8,500</span>
+          </div>
+          <span class="most-popular-badge">Most Popular</span>
+        </div>
+        <div class="pkg-right">
+          <div>
+            <div class="pkg-includes-label">What's included</div>
+            <ul class="pkg-includes">
+              <li>Full diagnostic + priority roadmap</li>
+              <li>Bi-weekly coaching calls for 90 days — reviewing numbers, adjusting what isn't working</li>
+            </ul>
+          </div>
+          <div class="pkg-guarantee">
+            <span class="pkg-guarantee-icon">&#10003;</span>
+            <span class="pkg-guarantee-text">$30,000 documented improvement or full refund.</span>
+          </div>
+          <a class="pkg-cta forest" data-krow-link="analysis" href="#" target="_blank" rel="noopener">
+            Get the Performance Analysis &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Scale Accelerator -->
+      <div class="pkg-card">
+        <div class="pkg-left">
+          <span class="pkg-label">Full engagement</span>
+          <div class="pkg-name">Scale Accelerator</div>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$17,997</span>
+            <span class="pkg-price-regular">$25,700</span>
+          </div>
+        </div>
+        <div class="pkg-right">
+          <div>
+            <div class="pkg-includes-label">What's included</div>
+            <ul class="pkg-includes">
+              <li>6 months. Bi-weekly calls</li>
+              <li>Every revenue system built, integrated and running</li>
+              <li>Done-with-you execution</li>
+            </ul>
+          </div>
+          <div class="pkg-guarantee">
+            <span class="pkg-guarantee-icon">&#10003;</span>
+            <span class="pkg-guarantee-text">$100,000 documented revenue or we keep working free.</span>
+          </div>
+          <a class="pkg-cta outline" data-krow-link="accelerator" href="#" target="_blank" rel="noopener">
+            Get the Scale Accelerator &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /packages -->
+
+    <p class="pkg-below">Not sure which fits? The strategy call above is the right first step.</p>
+  </div><!-- /pkg-section -->
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">
+    <div class="k-mark">K</div>
+    <span class="footer-name">Krow</span>
+  </div>
+  <span class="footer-tagline">heykrow.com</span>
+</div>
+
+</div>
+<script src="/funnel/assets/config.js"></script>
+<script>
+// Package buttons pull their Stripe links from /funnel/assets/config.js
+(function(){
+  var K = window.KROW || {};
+  var links = { sprint: K.STRIPE_SPRINT_URL, analysis: K.STRIPE_ANALYSIS_URL, accelerator: K.STRIPE_ACCELERATOR_URL };
+  document.querySelectorAll('[data-krow-link]').forEach(function(el){
+    var u = links[el.getAttribute('data-krow-link')];
+    if (u && u.charAt(0) !== '[') el.setAttribute('href', u);
+  });
+})();
+</script>
+<script>
+function toggle(el){
+  el.classList.toggle('done');
+}
+</script>
+</body>
+</html>

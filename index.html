@@ -875,6 +875,28 @@
   .foot-row a { transition: color .2s ease; }
   .foot-row a:hover { color: var(--pk) !important; }
 
+  /* ── Webinar event card: the theme remaps --ink to white, which turned this card's
+        background white under light text. Pin it to a dark glass card. ── */
+  .webinar-event-card {
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgba(254,177,146,0.16), transparent 60%),
+      linear-gradient(135deg, #025238 0%, var(--f-600) 60%, var(--f-700) 100%) !important;
+    border: 1px solid var(--hair);
+    box-shadow: var(--lift);
+    color: #fff !important;
+  }
+  .webinar-event-card::after { display: none; }
+  .wec-label { color: var(--pk) !important; }
+  .wec-label::before { background: var(--pk) !important; }
+  .wec-date { color: #fff !important; }
+  .wec-time { color: rgba(255,255,255,0.78) !important; }
+  .wec-cd-unit { background: rgba(255,255,255,0.08) !important; border-color: rgba(255,255,255,0.2) !important; }
+  .wec-cd-num { color: #fff !important; }
+  .wec-cd-lbl, .wec-learn-label { color: rgba(255,255,255,0.65) !important; }
+  .wec-divider { border-top-color: rgba(255,255,255,0.15) !important; }
+  .wec-learn-list li { color: rgba(255,255,255,0.92) !important; }
+  .wec-learn-list li::before { color: var(--pk) !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }

@@ -38,8 +38,8 @@
           <input type="email" id="email" placeholder="The one you actually check" required autocomplete="email">
         </div>
         <div class="field">
-          <label for="phone">Mobile Phone Number</label>
-          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required autocomplete="tel">
+          <label for="phone">Mobile Phone Number (optional)</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
           <div class="field-note">We only text you if you check the text message box below.</div>
         </div>
 
@@ -100,7 +100,8 @@
     const errEl   = document.getElementById('errorMsg');
     const btn     = event.target.querySelector('button[type="submit"]');
 
-    if (!name || !email || !phone) {
+    if (!name || !email || (smsConsent && !phone)) {
+      errEl.textContent = (smsConsent && !phone) ? 'Add your mobile number to get texts, or uncheck the text box.' : 'Please enter your name and email.';
       errEl.style.display = 'block';
       return false;
     }

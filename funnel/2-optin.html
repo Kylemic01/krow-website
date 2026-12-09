@@ -18,7 +18,7 @@
     <div class="inner">
 
       <h2 style="margin-bottom:6px;">Enter your details to reserve your seat</h2>
-      <p class="sub-text">We'll send your access link, calendar invite, and SMS reminders so you don't miss it.</p>
+      <p class="sub-text">We'll email your access link and calendar invite. Want text reminders too? Check the box below.</p>
 
       <div class="host-row">
         <div class="host-avatar">K</div>
@@ -40,15 +40,17 @@
         <div class="field">
           <label for="phone">Mobile Phone Number</label>
           <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required autocomplete="tel">
-          <div class="field-note">We'll send you reminders via text so you don't miss the session.</div>
+          <div class="field-note">We only text you if you check the text message box below.</div>
         </div>
 
         <div class="error-msg" id="errorMsg">Please fill in all fields above.</div>
 
         <div class="consent-row">
-          <input type="checkbox" id="consent" required>
-          <label for="consent">I agree to the <a href="/privacy">Privacy Policy</a> and consent to receive email and SMS reminders for this event. Message &amp; data rates may apply. Reply STOP to opt out.</label>
+          <input type="checkbox" id="smsConsent">
+          <label for="smsConsent">Yes, send me text messages from Krow Med Spa Growth about this masterclass, including reminders, the replay, and follow-up offers. Consent is not a condition of purchase. Message frequency varies. Message &amp; data rates may apply. Reply HELP for help, STOP to opt out. <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms &amp; Conditions</a></label>
         </div>
+
+        <p class="field-note" style="margin-bottom:14px;">By registering, you agree to receive emails about this event. The text message box is optional.</p>
 
         <div class="vip-frame">
           <label for="vipCheck">
@@ -74,7 +76,7 @@
   </div>
 
   <div class="pg-footer">
-    <a href="/terms">Terms of Use</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="#">Manage Cookies</a>
+    <a href="/#about">About</a> &middot; <a href="/#offers">Services</a> &middot; <a href="/#contact">Contact</a> &middot; <a href="/terms">Terms of Use</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="#">Manage Cookies</a>
   </div>
 
 </div>
@@ -94,11 +96,11 @@
     const name    = document.getElementById('fullName').value.trim();
     const email   = document.getElementById('email').value.trim();
     const phone   = document.getElementById('phone').value.trim();
-    const consent = document.getElementById('consent').checked;
+    const smsConsent = document.getElementById('smsConsent').checked;
     const errEl   = document.getElementById('errorMsg');
     const btn     = event.target.querySelector('button[type="submit"]');
 
-    if (!name || !email || !phone || !consent) {
+    if (!name || !email || !phone) {
       errEl.style.display = 'block';
       return false;
     }
@@ -123,6 +125,7 @@
           name,
           email,
           phone,
+          sms_consent: smsConsent,
           vip_intent: vipWanted,
           quiz_goal:  localStorage.getItem('funnel_goal') || '',
           quiz_revenue: localStorage.getItem('funnel_q1') || '',

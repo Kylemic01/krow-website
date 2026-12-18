@@ -14,10 +14,10 @@ window.KROW = {
 
   // ── WEBINAR DATE / TIME ───────────────────────────────────────────────────
   // Format examples: 'Thursday, November 18' / 'Tue, Nov 18'
-  WEBINAR_DATE_LONG:   'Thursday, December 17',  // e.g. 'Thursday, November 18'
-  WEBINAR_DATE_SHORT:  'Thu, Dec 17',             // e.g. 'Tue, Nov 18'
+  WEBINAR_DATE_LONG:   'Tuesday, January 5',  // e.g. 'Thursday, November 18'
+  WEBINAR_DATE_SHORT:  'Tue, Jan 5',             // e.g. 'Tue, Nov 18'
   WEBINAR_TIME:        '7:00 PM EST',
-  WEBINAR_DAY:         'Thursday',              // plain day name for sentences
+  WEBINAR_DAY:         'Tuesday',              // plain day name for sentences
   WEBINAR_DURATION:    '90 minutes',
 
   // Full display used in CTAs: e.g. "Tue, Nov 18 · 7:00 PM EST"
@@ -30,16 +30,16 @@ window.KROW = {
     return this.WEBINAR_DATE_LONG + ' at ' + this.WEBINAR_TIME;
   },
 
-  // Top-bar banner text: e.g. "Free LIVE Masterclass • Thu, Dec 17 • 7:00 PM EST"
+  // Top-bar banner text: e.g. "Free LIVE Masterclass • Tue, Jan 5 • 7:00 PM EST"
   get WEBINAR_TOPBAR() {
     return 'Free LIVE Masterclass \u2022 ' + this.WEBINAR_DATE_SHORT + ' \u2022 ' + this.WEBINAR_TIME;
   },
 
   // ── LINKS (fill in before launch) ─────────────────────────────────────────
   CALENDLY_URL:     'https://calendly.com/kylemicallef01/strategy-session',
-  // Webinar start in UTC (Thu Dec 17, 7:00 PM EST = Dec 18 00:00 UTC). Change this with the date above.
-  WEBINAR_START_UTC: '20261218T000000Z',
-  WEBINAR_END_UTC:   '20261218T013000Z',  // start + 90 minutes
+  // Webinar start in UTC (Tue Jan 5, 7:00 PM EST = Jan 6 00:00 UTC). Change this with the date above.
+  WEBINAR_START_UTC: '20270106T000000Z',
+  WEBINAR_END_UTC:   '20270106T013000Z',  // start + 90 minutes
 
   // Google Calendar "add event" link, built from the date above. No need to edit.
   get ADD_TO_CAL_URL() {

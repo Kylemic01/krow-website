@@ -100,9 +100,10 @@ window.KROW = {
  * A tag in the URL wins and replaces the saved one. No tag and nothing saved = 'plain'.
  */
 (function () {
-  var TAGS = ['plain', 'outcome', 'plateau', 'lapsed', 'leakage', 'bottleneck'];
+  var TAGS = ['plain', 'growth', 'plateau', 'lapsed', 'leakage', 'bottleneck'];
   var tag = '';
   try { tag = (new URLSearchParams(location.search).get('v') || '').toLowerCase(); } catch (e) {}
+  if (tag === 'outcome') tag = 'growth'; // old tag, kept so any ad still using v=outcome lands on the growth heading
   if (TAGS.indexOf(tag) === -1) {
     tag = '';
     try { tag = localStorage.getItem('funnel_hero') || ''; } catch (e) {}

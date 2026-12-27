@@ -18,7 +18,7 @@ window.KROW = {
   WEBINAR_DATE_SHORT:  'Tue, Jan 5',             // e.g. 'Tue, Nov 18'
   WEBINAR_TIME:        '7:00 PM EST',
   WEBINAR_DAY:         'Tuesday',              // plain day name for sentences
-  WEBINAR_DURATION:    '90 minutes',
+  WEBINAR_DURATION:    '80 minutes',
 
   // Full display used in CTAs: e.g. "Tue, Nov 18 · 7:00 PM EST"
   get WEBINAR_DATETIME() {
@@ -39,7 +39,7 @@ window.KROW = {
   CALENDLY_URL:     'https://calendly.com/kylemicallef01/strategy-session',
   // Webinar start in UTC (Tue Jan 5, 7:00 PM EST = Jan 6 00:00 UTC). Change this with the date above.
   WEBINAR_START_UTC: '20270106T000000Z',
-  WEBINAR_END_UTC:   '20270106T013000Z',  // start + 90 minutes
+  WEBINAR_END_UTC:   '20270106T013000Z',  // start + 80 minutes
 
   // Google Calendar "add event" link, built from the date above. No need to edit.
   get ADD_TO_CAL_URL() {

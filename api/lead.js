@@ -34,9 +34,10 @@ async function postToN8n(body) {
   return { ok: false, error: last };
 }
 
+let lastEmailStatus = 'not attempted';
 async function sendEmail(subject, text) {
   const key = process.env.RESEND_API_KEY;
-  if (!key) { console.error('RESEND_API_KEY not set; backup email skipped'); return false; }
+  if (!key) { console.error('RESEND_API_KEY not set; backup email skipped'); lastEmailStatus = 'no key'; return false; }
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -44,9 +45,11 @@ async function sendEmail(subject, text) {
       body: JSON.stringify({ from: 'Krow Leads <onboarding@resend.dev>', to: [TO], subject, text }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) console.error('Resend error', r.status);
+    lastEmailStatus = r.ok ? 'sent' : 'error ' + r.status;
+    if (!r.ok) console.error('Resend error', r.status, await r.text());
     return r.ok;
   } catch (e) {
+    lastEmailStatus = 'failed';
     console.error('Resend failed', e && e.message);
     return false;
   }
@@ -70,5 +73,5 @@ module.exports = async function handler(req, res) {
   const n8n = results[0];
   if (!n8n.ok) await sendEmail('n8n FAILED - add this lead by hand: ' + who, 'n8n did NOT accept this lead (' + n8n.error + '). Add it to the sheet and MailerLite by hand.\n\n' + lines);
 
-  res.status(200).json({ ok: true, n8n: n8n.ok });
+  res.status(200).json({ ok: true, n8n: n8n.ok, email: lastEmailStatus });
 };

@@ -1,5 +1,5 @@
 /* ============================================================
-   Krow Funnel — Dark Immersive Theme
+   Krow Funnel - Dark Immersive Theme
    Shared across all funnel pages.
    Page-specific overrides go in each page's <style> block.
    ============================================================ */
@@ -232,7 +232,7 @@ h3 {
   font-weight: 500;
 }
 
-/* ── CTA button — glass pill ── */
+/* ── CTA button - glass pill ── */
 .cta-btn {
   display: block;
   width: 100%;
@@ -686,7 +686,7 @@ h3 {
 }
 .btn-next.enabled:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.42); }
 
-/* 4b-survey specific — progress */
+/* 4b-survey specific - progress */
 .progress-wrap { padding: 16px 18px 0; }
 .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
 .progress-fill { height: 100%; background: #1ED97E; border-radius: 2px; transition: width 0.3s ease; }
@@ -1040,7 +1040,7 @@ h3 {
 .pg-footer a:hover { color: rgba(255,255,255,0.45); }
 
 /* ══════════════════════════════════════════
-   MOBILE — ≤540px
+   MOBILE - ≤540px
 ══════════════════════════════════════════ */
 @media (max-width: 540px) {
   .wrap { padding: 16px 12px 100px; }

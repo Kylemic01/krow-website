@@ -1,9 +1,9 @@
 /**
- * KROW FUNNEL — META PIXEL (load after config.js on every funnel page)
+ * KROW FUNNEL - META PIXEL (load after config.js on every funnel page)
  * ===================================================================
  * - PageView fires on every page.
  * - ViewContent is the conversion event the Leads campaign optimises on
- *   (see "CPL OPTIMIZATION TRICK — VIEW CONTENT PIXEL SWAP" in meta-ads-strategy.md).
+ *   (see "CPL OPTIMIZATION TRICK - VIEW CONTENT PIXEL SWAP" in meta-ads-strategy.md).
  *   It fires ONCE per registration, on the first page after the opt-in form, and only when
  *   the quiz answers qualify: owner = yes, plus a revenue answer and a biggest-challenge answer.
  *   It never fires on the landing page, the quiz or the opt-in page itself.

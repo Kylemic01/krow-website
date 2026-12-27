@@ -152,7 +152,7 @@ h2 { font-size: clamp(18px, 5vw, 26px); font-weight: 800; letter-spacing: -0.3px
   text-align: center;
 }
 
-/* ── Primary CTA button (terra/orange — for checkout, purchase actions) ── */
+/* ── Primary CTA button (terra/orange - for checkout, purchase actions) ── */
 .btn-primary {
   display: block;
   width: 100%;
@@ -173,7 +173,7 @@ h2 { font-size: clamp(18px, 5vw, 26px); font-weight: 800; letter-spacing: -0.3px
 .btn-primary:hover { background: var(--terra-dark); }
 .btn-sub { font-weight: 400; font-size: 13px; opacity: .85; display: block; margin-top: 2px; }
 
-/* ── Legacy CTA button (landing page — green) ── */
+/* ── Legacy CTA button (landing page - green) ── */
 .cta-btn {
   display: block;
   width: 100%;
@@ -237,7 +237,7 @@ h2 { font-size: clamp(18px, 5vw, 26px); font-weight: 800; letter-spacing: -0.3px
 .benefit-block h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
 .benefit-block p  { color: var(--gray-text); font-size: 14px; line-height: 1.6; }
 
-/* ── Quiz cards (2-quiz.html) — text-only, no images ── */
+/* ── Quiz cards (2-quiz.html) - text-only, no images ── */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .quiz-card {
@@ -470,7 +470,7 @@ h1.success {
 /* ==========================================================================
    DESKTOP LAYOUT
    Breakpoints: 640px (tablet/small desktop), 960px (wide desktop)
-   Mobile-first — these add breathing room and wider containers on larger screens.
+   Mobile-first - these add breathing room and wider containers on larger screens.
    ========================================================================== */
 
 @media (min-width: 640px) {
@@ -514,7 +514,7 @@ h1.success {
   .testimonial-grid .testimonial-card { margin-bottom: 0; }
 }
 
-/* ── Session list (what's inside the webinar — landing page) ── */
+/* ── Session list (what's inside the webinar - landing page) ── */
 .session-list {
   list-style: none;
   display: flex;
@@ -542,7 +542,7 @@ h1.success {
   margin-top: 2px;
 }
 
-/* ── Stat grid (results numbers — landing page) ── */
+/* ── Stat grid (results numbers - landing page) ── */
 .stat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -578,7 +578,7 @@ h1.success {
   margin: 28px 0 14px;
 }
 
-/* ── Owner trap block (landing page — situation mirror) ── */
+/* ── Owner trap block (landing page - situation mirror) ── */
 .trapped-block {
   border-left: 3px solid var(--terra);
   padding: 20px 20px 20px 24px;
@@ -609,7 +609,7 @@ h1.success {
   position: relative;
 }
 .trapped-list li::before {
-  content: "—";
+  content: " - ";
   position: absolute;
   left: 0;
   color: var(--terra);

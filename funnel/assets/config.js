@@ -1,5 +1,5 @@
 /**
- * KROW FUNNEL — SINGLE-SOURCE CONFIG
+ * KROW FUNNEL - SINGLE-SOURCE CONFIG
  * ====================================
  * Change values here and they update everywhere.
  *
@@ -52,11 +52,11 @@ window.KROW = {
   ZOOM_JOIN_URL:    '#',  // Not used by any page. The join link goes out by email and SMS.
 
   // ── PAYMENTS ──────────────────────────────────────────────────────────────
-  STRIPE_SPRINT_URL:           'https://buy.stripe.com/7sY00igNt4O25iq5QC53O05',  // Strategy Sprint — $1,960 webinar price
-  STRIPE_SPRINT_STANDARD_URL:  'https://buy.stripe.com/9B600i7cT4O2dOWdj453O02',  // Strategy Sprint — $2,800 standard
-  STRIPE_ANALYSIS_URL:         'https://buy.stripe.com/aFa9AS8gX3JYfX492O53O04',  // Med Spa Performance Analysis — $5,950 webinar price
-  STRIPE_ANALYSIS_STANDARD_URL:'https://buy.stripe.com/bJe28q0Ov4O29yG6UG53O00',  // Med Spa Performance Analysis — $8,500 standard
-  STRIPE_ACCELERATOR_URL:      'https://buy.stripe.com/14A4gyfJp1BQ6mu0wi53O06',  // Scale Accelerator — $17,990 webinar / $25,700 standard
+  STRIPE_SPRINT_URL:           'https://buy.stripe.com/7sY00igNt4O25iq5QC53O05',  // Strategy Sprint - $1,960 webinar price
+  STRIPE_SPRINT_STANDARD_URL:  'https://buy.stripe.com/9B600i7cT4O2dOWdj453O02',  // Strategy Sprint - $2,800 standard
+  STRIPE_ANALYSIS_URL:         'https://buy.stripe.com/aFa9AS8gX3JYfX492O53O04',  // Med Spa Performance Analysis - $5,950 webinar price
+  STRIPE_ANALYSIS_STANDARD_URL:'https://buy.stripe.com/bJe28q0Ov4O29yG6UG53O00',  // Med Spa Performance Analysis - $8,500 standard
+  STRIPE_ACCELERATOR_URL:      'https://buy.stripe.com/14A4gyfJp1BQ6mu0wi53O06',  // Scale Accelerator - $17,990 webinar / $25,700 standard
   STRIPE_VIP_KIT_URL:     'https://buy.stripe.com/28EfZggNt5S6eT092O53O03',
 
   // ── N8N WEBHOOK ───────────────────────────────────────────────────────────

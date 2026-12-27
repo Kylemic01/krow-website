@@ -84,6 +84,10 @@
       "destination": "/funnel/3b-vip"
     },
     {
+      "source": "/vip-kit",
+      "destination": "/funnel/3c-vip-kit"
+    },
+    {
       "source": "/book-call",
       "destination": "/funnel/4-book-call"
     },

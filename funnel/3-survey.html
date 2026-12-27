@@ -198,7 +198,7 @@
 
     // $2M+ practices skip VIP and go straight to booking a call (Scale Accelerator)
     const highRevenue = ['2m-5m', '5m-plus'].includes(answers['q1']);
-    window.location.href = highRevenue ? '/book-call' : '/vip';
+    window.location.href = highRevenue ? '/book-call' : (localStorage.getItem('krow_vip_session') ? '/confirmed' : '/vip');
   }
 </script>
 </body>

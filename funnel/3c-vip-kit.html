@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your VIP Kit — Krow Med Spa Growth</title>
+<link rel="stylesheet" href="/funnel/assets/style-dark.css">
+<script src="/funnel/assets/config.js"></script>
+<script src="/funnel/assets/pixel.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top-bar js-topbar">Free LIVE Masterclass</div>
+
+  <div style="text-align:center;padding:16px 0 20px;">
+    <div class="check-badge">&#10003; VIP Kit unlocked</div>
+    <h1 style="font-size:clamp(1.2rem,4.5vw,1.55rem);">Download your 5 tools now.</h1>
+  </div>
+
+  <!-- Filled in by assets/vip-access.js after Stripe confirms the payment -->
+  <div class="glass" id="vipDownloads" style="display:none;">
+    <div class="card-hdr">Your VIP Implementation Kit</div>
+    <p id="vipDownloadMsg" style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,255,255,0.7);"></p>
+    <div id="vipDownloadList"></div>
+  </div>
+
+  <div class="glass">
+    <div class="card-hdr">One more step</div>
+    <p style="margin:0 0 14px;font-size:0.9rem;color:rgba(255,255,255,0.75);">Download what you need, then finish your registration so your spot is locked in.</p>
+    <a href="/personalize" class="btn-survey" id="continueBtn">Continue my registration &rsaquo;</a>
+  </div>
+
+  <div class="pg-footer">
+    <a href="/terms">Terms of Use</a> &middot; <a href="/privacy">Privacy Policy</a>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.js-topbar').forEach(function(el) { el.textContent = KROW.WEBINAR_TOPBAR; });
+  // Where "Continue" goes: $2M+ practices book a call, everyone else finishes the quick survey
+  // (if they have not done it yet), then lands on the confirmation page.
+  (function () {
+    var rev = localStorage.getItem('funnel_q1');
+    var surveyDone = localStorage.getItem('funnel_qualified');
+    var dest = ['2m-5m', '5m-plus'].indexOf(rev) !== -1 ? '/book-call' : (surveyDone ? '/confirmed' : '/personalize');
+    document.getElementById('continueBtn').setAttribute('href', dest);
+  })();
+</script>
+<script src="/funnel/assets/vip-access.js"></script>
+</body>
+</html>

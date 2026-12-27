@@ -18,7 +18,7 @@
     <div class="inner">
 
       <h2 style="margin-bottom:6px;">Enter your details to reserve your seat</h2>
-      <p class="sub-text">We'll email your access link and calendar invite. Want text reminders too? Check the box below.</p>
+      <p class="sub-text">We'll email your access link and calendar invite, and text you a reminder before we go live.</p>
 
       <div class="host-row">
         <div class="host-avatar">K</div>
@@ -38,19 +38,14 @@
           <input type="email" id="email" placeholder="The one you actually check" required autocomplete="email">
         </div>
         <div class="field">
-          <label for="phone">Mobile Phone Number (optional)</label>
-          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
-          <div class="field-note">We only text you if you check the text message box below.</div>
+          <label for="phone">Where should we text your link?</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" required>
+          <div class="field-note">Mobile number. We text you the webinar link so you dont miss it.</div>
         </div>
 
         <div class="error-msg" id="errorMsg">Please fill in all fields above.</div>
 
-        <div class="consent-row">
-          <input type="checkbox" id="smsConsent">
-          <label for="smsConsent">I agree to receive Marketing SMS messages from Krow Med Spa Growth. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. View our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</label>
-        </div>
-
-        <p class="field-note" style="margin-bottom:14px;">By registering, you agree to receive emails about this event. The text message box is optional.</p>
+        <p class="field-note" style="margin-bottom:14px;">By clicking Reserve My Spot, you agree to receive emails and SMS text messages from Krow Med Spa Growth about this webinar, including reminders and the access link. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. View our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</p>
 
         <div class="vip-frame">
           <label for="vipCheck">
@@ -96,12 +91,12 @@
     const name    = document.getElementById('fullName').value.trim();
     const email   = document.getElementById('email').value.trim();
     const phone   = document.getElementById('phone').value.trim();
-    const smsConsent = document.getElementById('smsConsent').checked;
+    const smsConsent = true; // consent given by clicking the button (disclosure shown above it)
     const errEl   = document.getElementById('errorMsg');
     const btn     = event.target.querySelector('button[type="submit"]');
 
-    if (!name || !email || (smsConsent && !phone)) {
-      errEl.textContent = (smsConsent && !phone) ? 'Add your mobile number to get texts, or uncheck the text box.' : 'Please enter your name and email.';
+    if (!name || !email || !phone) {
+      errEl.textContent = !phone ? 'Add your mobile number so we can text you the link.' : 'Please enter your name, email and mobile number.';
       errEl.style.display = 'block';
       return false;
     }

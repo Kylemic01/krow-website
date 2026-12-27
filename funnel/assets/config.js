@@ -125,3 +125,21 @@ window.KROW.sendLead = function (payload) {
     .catch(function () { return fetch(window.KROW.N8N_WEBHOOK_URL, opts); })
     .catch(function () {});
 };
+
+/**
+ * UTM capture: saves utm_source / utm_medium / utm_campaign / utm_content / utm_term from the landing URL
+ * so the opt-in can send them with the lead. New tags in the URL replace the saved ones; no tags keeps the saved ones.
+ * KROW.utm() returns the saved set as an object.
+ */
+(function () {
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var found = {}, any = false;
+  try {
+    var q = new URLSearchParams(location.search);
+    KEYS.forEach(function (k) { var v = q.get(k); if (v) { found[k] = v.slice(0, 120); any = true; } });
+    if (any) localStorage.setItem('funnel_utm', JSON.stringify(found));
+  } catch (e) {}
+  window.KROW.utm = function () {
+    try { return JSON.parse(localStorage.getItem('funnel_utm') || '{}'); } catch (e) { return {}; }
+  };
+})();

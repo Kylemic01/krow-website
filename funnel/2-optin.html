@@ -113,8 +113,14 @@
     localStorage.setItem('funnel_registered_email', email);
 
     try {
+      const utm = KROW.utm();
       const leadBody = JSON.stringify({
           source:     'optin-form',
+          utm_source:   utm.utm_source   || '',
+          utm_medium:   utm.utm_medium   || '',
+          utm_campaign: utm.utm_campaign || '',
+          utm_content:  utm.utm_content  || '',
+          utm_term:     utm.utm_term     || '',
           name,
           email,
           phone,

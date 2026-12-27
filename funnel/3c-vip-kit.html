@@ -20,16 +20,20 @@
   </div>
 
   <!-- Filled in by assets/vip-access.js after Stripe confirms the payment -->
-  <div class="glass" id="vipDownloads" style="display:none;">
+  <div class="glass" id="vipDownloads" data-always="1" style="display:none;">
     <div class="card-hdr">Your VIP Implementation Kit</div>
-    <p id="vipDownloadMsg" style="margin:0 0 14px;font-size:0.875rem;color:rgba(255,255,255,0.7);"></p>
-    <div id="vipDownloadList"></div>
+    <div class="inner">
+      <p id="vipDownloadMsg" style="margin:0 0 16px;font-size:0.9rem;line-height:1.5;color:rgba(255,255,255,0.75);"></p>
+      <div id="vipDownloadList"></div>
+    </div>
   </div>
 
   <div class="glass">
     <div class="card-hdr">One more step</div>
-    <p style="margin:0 0 14px;font-size:0.9rem;color:rgba(255,255,255,0.75);">Download what you need, then finish your registration so your spot is locked in.</p>
-    <a href="/personalize" class="btn-survey" id="continueBtn">Continue my registration &rsaquo;</a>
+    <div class="inner">
+      <p style="margin:0 0 16px;font-size:0.9rem;line-height:1.5;color:rgba(255,255,255,0.75);">Download what you need, then finish your registration so your spot is locked in.</p>
+      <a href="/personalize" class="btn-cal" id="continueBtn" style="margin:0;">Continue my registration &rsaquo;</a>
+    </div>
   </div>
 
   <div class="pg-footer">

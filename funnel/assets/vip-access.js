@@ -11,10 +11,16 @@
     if (session) localStorage.setItem('krow_vip_session', session);
     else session = localStorage.getItem('krow_vip_session');
   } catch (e) {}
-  if (!session) return;
-
   var list = document.getElementById('vipDownloadList');
   var msg = document.getElementById('vipDownloadMsg');
+  if (!session) {
+    // On the /vip-kit page, say so instead of showing nothing.
+    if (box.getAttribute('data-always')) {
+      box.style.display = '';
+      msg.innerHTML = 'We could not find a VIP Kit purchase in this browser. If you just paid, open the link from your Stripe receipt, or <a href="/vip" style="color:#fff;text-decoration:underline;">get the VIP Kit here</a>.';
+    }
+    return;
+  }
   box.style.display = '';
   msg.textContent = 'Confirming your purchase...';
 

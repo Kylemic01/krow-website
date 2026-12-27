@@ -79,7 +79,7 @@
 <script>
   document.querySelectorAll('.js-topbar').forEach(function(el) { el.textContent = KROW.WEBINAR_TOPBAR; });
   document.querySelector('.js-brand-masterclass').textContent =
-    'Live Masterclass with ' + KROW.BRAND_SHORT;
+    'Live Masterclass with Kyle';
   document.querySelector('.js-host-datetime').textContent =
     KROW.WEBINAR_DATETIME + ' \u2022 80 minutes \u2022 Free';
 
@@ -113,10 +113,7 @@
     localStorage.setItem('funnel_registered_email', email);
 
     try {
-      await fetch(N8N_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const leadBody = JSON.stringify({
           source:     'optin-form',
           name,
           email,
@@ -129,8 +126,16 @@
           hero_variant: KROW.HERO || 'plain',
           wj_first_name: name.split(' ')[0],
           wj_last_name:  name.split(' ').slice(1).join(' ') || '',
-        })
-      });
+        });
+      // /api/lead forwards to n8n with retries and emails Kyle a private backup. Fall back to n8n directly if it is unreachable.
+      let saved = false;
+      try {
+        const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: leadBody, keepalive: true });
+        saved = r.ok;
+      } catch (e) {}
+      if (!saved) {
+        await fetch(N8N_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: leadBody, keepalive: true });
+      }
     } catch (err) {
       console.error('Registration webhook error:', err);
     }

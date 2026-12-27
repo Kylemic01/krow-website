@@ -115,5 +115,10 @@
       "source": "/playbook",
       "destination": "/funnel/7-playbook"
     }
-  ]
+  ],
+  "functions": {
+    "api/lead.js": {
+      "maxDuration": 30
+    }
+  }
 }

@@ -178,10 +178,7 @@
 
     const surveyWebhookUrl = KROW.N8N_WEBHOOK_URL;
     if (surveyWebhookUrl && surveyWebhookUrl !== '#') {
-      fetch(surveyWebhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      KROW.sendLead({
           source:       'survey-complete',
           hero_variant: KROW.HERO || 'plain',
           email:        localStorage.getItem('funnel_email') || '',
@@ -192,8 +189,7 @@
           providers:    answers['q4'] || '',
           revenue_goal: answers['q5'] || '',
           qualified:    isQualified ? 'yes' : 'no',
-        })
-      }).catch(function() {});
+      });
     }
 
     // $2M+ practices skip VIP and go straight to booking a call (Scale Accelerator)

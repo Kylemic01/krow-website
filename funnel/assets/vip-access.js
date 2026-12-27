@@ -64,18 +64,14 @@
       if (localStorage.getItem('krow_vip_flagged') === sessionId) return;
       var url = typeof KROW !== 'undefined' && KROW.N8N_WEBHOOK_URL;
       if (!url || url === '#') return;
-      fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      KROW.sendLead({
           source: 'vip-purchase',
           vip_purchased: true,
           name: localStorage.getItem('funnel_name') || '',
           email: localStorage.getItem('funnel_email') || '',
           phone: localStorage.getItem('funnel_phone') || '',
           stripe_session: sessionId,
-        }),
-      }).then(function (r) { if (r.ok) localStorage.setItem('krow_vip_flagged', sessionId); }).catch(function () {});
+      }).then(function () { localStorage.setItem('krow_vip_flagged', sessionId); });
     } catch (e) {}
   }
 })();

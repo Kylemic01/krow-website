@@ -193,10 +193,7 @@
 
     var webhookUrl = KROW.N8N_WEBHOOK_URL;
     if (webhookUrl && webhookUrl !== '#') {
-      fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      KROW.sendLead({
           source:          'deeper-survey-complete',
           hero_variant:    KROW.HERO || 'plain',
           name:            storedName,
@@ -206,8 +203,7 @@
           last_investment: answers['q3'] || '',
           dream_outcome:   answers['q4'] || '',
           readiness:       answers['q5'] || '',
-        })
-      }).catch(function() {});
+      });
     }
 
     // Hide all question blocks, show success

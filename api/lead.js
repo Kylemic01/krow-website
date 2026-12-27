@@ -2,8 +2,9 @@
 //
 // POST /api/lead  (JSON body from the opt-in form)
 //   1. forwards the lead to the n8n webhook (2 attempts, 7s timeout each)
-//   2. emails Kyle a private copy of EVERY lead (in parallel), so no lead depends on n8n or Google Sheets
-//   3. if n8n fails both attempts, a second email with subject "n8n FAILED" goes out
+//   2. opt-in submissions: emails Kyle a private copy of EVERY lead (in parallel), so no lead depends on n8n or Google Sheets
+//      survey / VIP submissions: no email unless n8n fails
+//   3. if n8n fails both attempts, an email with subject "n8n FAILED" goes out
 // Always answers 200 so the visitor continues through the funnel. Nothing is ever readable
 // through this endpoint (POST only, returns {ok:true}); leads live only in the email and the private Vercel logs.
 //
@@ -61,17 +62,18 @@ module.exports = async function handler(req, res) {
 
   let lead = req.body;
   if (typeof lead === 'string') { try { lead = JSON.parse(lead); } catch (e) { lead = null; } }
-  if (!lead || typeof lead !== 'object' || !lead.email) { res.status(400).json({ ok: false }); return; }
+  if (!lead || typeof lead !== 'object') { res.status(400).json({ ok: false }); return; }
 
   lead.received_at = new Date().toISOString();
   console.log('LEAD', JSON.stringify(lead));
 
   const lines = Object.keys(lead).map(function (k) { return k + ': ' + lead[k]; }).join('\n');
   const who = (lead.name || '') + ' <' + lead.email + '>';
-  // backup copy and n8n run in parallel; a second, louder alert goes out only if n8n fails
-  const results = await Promise.all([postToN8n(lead), sendEmail('New lead: ' + who, 'Backup copy of every lead.\n\n' + lines)]);
+  const isOptin = lead.source === 'optin-form';
+  // Opt-ins: backup copy of every lead, in parallel with n8n. Other submissions (survey, VIP flag): email only if n8n fails.
+  const results = await Promise.all([postToN8n(lead), isOptin ? sendEmail('New lead: ' + who, 'Backup copy of every lead.\n\n' + lines) : Promise.resolve(true)]);
   const n8n = results[0];
-  if (!n8n.ok) await sendEmail('n8n FAILED - add this lead by hand: ' + who, 'n8n did NOT accept this lead (' + n8n.error + '). Add it to the sheet and MailerLite by hand.\n\n' + lines);
+  if (!n8n.ok) await sendEmail('n8n FAILED (' + (lead.source || 'unknown') + ') - add by hand: ' + who, 'n8n did NOT accept this submission (' + n8n.error + '). Add it to the sheet by hand.\n\n' + lines);
 
   res.status(200).json({ ok: true, n8n: n8n.ok, email: lastEmailStatus });
 };

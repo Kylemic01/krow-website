@@ -112,3 +112,16 @@ window.KROW = {
   try { localStorage.setItem('funnel_hero', tag); } catch (e) {}
   window.KROW.HERO = tag;
 })();
+
+/**
+ * KROW.sendLead(payload): sends a submission through /api/lead (retries + private email alert if n8n fails),
+ * falling back to the n8n webhook directly if the site function is unreachable. Returns a promise that never rejects.
+ */
+window.KROW.sendLead = function (payload) {
+  var body = JSON.stringify(payload);
+  var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true };
+  return fetch('/api/lead', opts)
+    .then(function (r) { if (!r.ok) throw new Error('lead api ' + r.status); })
+    .catch(function () { return fetch(window.KROW.N8N_WEBHOOK_URL, opts); })
+    .catch(function () {});
+};

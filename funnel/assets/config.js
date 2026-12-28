@@ -143,3 +143,32 @@ window.KROW.sendLead = function (payload) {
     try { return JSON.parse(localStorage.getItem('funnel_utm') || '{}'); } catch (e) { return {}; }
   };
 })();
+
+/**
+ * CLEAN ADDRESS BAR
+ * =================
+ * By this point the tags above are saved (funnel_hero, funnel_utm), so the long tracking
+ * query (v, utm_*, fbclid, src) can be hidden. The Meta pixel reads fbclid when it starts, so
+ * we wait for the page load, make sure the _fbc click cookie exists (same format the pixel writes),
+ * then swap the URL without reloading. Other query params are left alone.
+ * To keep the full URL while testing, add &noclean=1.
+ */
+(function () {
+  var STRIP = ['v', 'src', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function clean() {
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('noclean')) return;
+      var fbclid = u.searchParams.get('fbclid');
+      if (fbclid && window.KROW.META_PIXEL_ID && !/(^|;\s*)_fbc=/.test(document.cookie)) {
+        document.cookie = '_fbc=fb.1.' + Date.now() + '.' + encodeURIComponent(fbclid) +
+          ';max-age=7776000;path=/;domain=.' + window.KROW.DOMAIN + ';SameSite=Lax';
+      }
+      var changed = false;
+      STRIP.forEach(function (k) { if (u.searchParams.has(k)) { u.searchParams.delete(k); changed = true; } });
+      if (changed) history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(clean, 300);
+  else window.addEventListener('load', function () { setTimeout(clean, 300); });
+})();

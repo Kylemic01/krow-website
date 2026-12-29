@@ -2,6 +2,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/live",
+      "destination": "https://event.webinarjam.com/8ww9ng/go/live/13329qfyipsxs4",
+      "permanent": false
+    },
+    {
+      "source": "/replay",
+      "destination": "https://event.webinarjam.com/8ww9ng/go/replay/r00l3ws8i8f6sl",
+      "permanent": false
+    },
+    {
       "source": "/funnel/1-landing",
       "destination": "/masterclass",
       "permanent": false

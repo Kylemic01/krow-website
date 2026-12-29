@@ -68,7 +68,7 @@ window.KROW = {
   N8N_WEBHOOK_URL: 'https://n8n.srv1412039.hstgr.cloud/webhook/webinar-registration',
 
   // ── META PIXEL ────────────────────────────────────────────────────────────
-  META_PIXEL_ID: '29018751841125672',
+  META_PIXEL_ID: '1666794891114857',
 
 };
 

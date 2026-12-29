@@ -39,15 +39,15 @@ window.KROW = {
   CALENDLY_URL:     'https://calendly.com/kylemicallef01/strategy-session',
   // Webinar start in UTC (Tue Jan 5, 7:00 PM EST = Jan 6 00:00 UTC). Change this with the date above.
   WEBINAR_START_UTC: '20270106T000000Z',
-  WEBINAR_END_UTC:   '20270106T013000Z',  // start + 80 minutes
+  WEBINAR_END_UTC:   '20270106T011500Z',  // start + 75 minutes
 
   // Google Calendar "add event" link, built from the date above. No need to edit.
   get ADD_TO_CAL_URL() {
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=' + encodeURIComponent('Krow Live Masterclass: Med Spa Profit Systems') +
+      '&text=' + encodeURIComponent('Med Spa Growth Webinar: 5 Revenue Systems') +
       '&dates=' + this.WEBINAR_START_UTC + '/' + this.WEBINAR_END_UTC +
-      '&details=' + encodeURIComponent('Your join link is in your confirmation email and text reminders. Bring your VIP Kit Scorecard if you have it.') +
-      '&location=' + encodeURIComponent('Online (join link emailed to you)');
+      '&details=' + encodeURIComponent('Your personal join link is in your confirmation email and your text reminders. Use that link to get in. Bring your VIP Kit Scorecard if you have it.') +
+      '&location=' + encodeURIComponent('Online (your personal join link is in your email and texts)');
   },
   ZOOM_JOIN_URL:    '#',  // Not used by any page. The join link goes out by email and SMS.
 

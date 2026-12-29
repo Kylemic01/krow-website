@@ -17,6 +17,7 @@
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
 
+  fbq.disablePushState = true;   // stop Meta auto-firing a 2nd PageView when the URL is cleaned up (replaceState)
   fbq('init', KROW.META_PIXEL_ID);
   var hero = KROW.HERO || 'plain';   // ad heading tag, see config.js
   fbq('track', 'PageView', { hero_variant: hero });
@@ -29,7 +30,11 @@
                && get('funnel_q1') !== '';                    // quiz step 3: revenue
   var alreadySent = get('funnel_vc_sent_for') === registeredEmail;
 
-  if (registeredEmail && qualifies && !alreadySent) {
+  // Enforce the header rule: never on the landing page, quiz or opt-in page, even if this browser still holds an old registration.
+  var path = location.pathname.toLowerCase();
+  var entryPage = /(^\/masterclass\/?$)|1-landing|2-quiz|2-optin|\/quiz|\/register|\/optin/.test(path) || path === '/';
+
+  if (registeredEmail && qualifies && !alreadySent && !entryPage) {
     fbq('track', 'ViewContent', { content_name: 'Qualified Registration', content_category: hero, hero_variant: hero });
     try { localStorage.setItem('funnel_vc_sent_for', registeredEmail); } catch (e) {}
   }
